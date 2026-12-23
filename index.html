@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>言い方を、変えてみたら｜会話の練習</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="学校や店の12の場面で、言い方を選ぶと、相手の表情と返事が変わる。伝え方のちがいを体験する、中学生向けの会話の練習アプリ。">
+<meta name="theme-color" content="#dfe7fb">
+<meta property="og:type" content="website"><meta property="og:title" content="言い方を、変えてみたら｜会話の練習"><meta property="og:description" content="言い方を選ぶと、相手の表情と返事が変わる。伝え方のちがいを体験する、中学生向けの会話の練習アプリ。">
+<meta property="og:url" content="https://sorafjah.github.io/kaiwa/"><meta property="og:image" content="https://sorafjah.github.io/kaiwa/ogp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dfe7fb'/%3E%3Cpath d='M4 6h17v11H11l-5 5v-5H4Z' fill='%232459c4' stroke='%23252b4a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M14 14h14v10h-2v4l-4-4h-8Z' fill='%23ffd34d' stroke='%23252b4a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--ink:#252b4a;--sub:#525a80;--bg:#dfe7fb;--card:#fff;--line:#c3cdec;--you:#2459c4;--ot:#b44e09;--yel:#ffd34d;--pale:#f3f6ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;font-size:19px;line-height:1.85}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;text-align:inherit}
+input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ot);outline-offset:2px}
+[hidden]{display:none!important}
+ruby{ruby-align:center}rt{font-size:.5em;font-weight:400;line-height:1.1}.norb rt{display:none}.w{display:inline-block}
+em,i{font-style:normal}ul,ol{list-style:none}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#main{flex:1;min-height:0;position:relative}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+/* 上の帯 */
+#bar{display:flex;align-items:center;gap:10px;padding:8px 14px}
+#back{width:50px;height:50px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 3px var(--ink)}
+#now{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;line-height:1.6}
+#now b{background:var(--ink);color:#fff;border-radius:8px;padding:0 10px;font-size:15px;line-height:28px;flex:none}
+#tools{display:flex;gap:6px}
+.hb{min-width:64px;height:54px;border-radius:12px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:4px;padding:3px 7px;background:#fff;text-align:center}
+.hb .lb{grid-column:1/3;grid-row:2;font-size:12.5px;line-height:1.3;white-space:nowrap}.hb rt{display:none}.hb .ibx{height:26px;display:grid;place-items:center;font-size:19px;line-height:1}.hb .ic{width:23px;height:23px}
+.hb em{font-size:12.5px;line-height:20px;font-weight:700;background:var(--you);color:#fff;border-radius:6px;padding:0 5px}.hb[aria-pressed=false] em{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.hb em{grid-column:2;grid-row:1}#help .ibx{grid-column:1/3}
+/* 文と、声で聞くボタン */
+.say{position:relative}p.say,strong.say,h2.say{display:flex;align-items:center}h2.say,.big{justify-content:center}
+.sp{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--you);vertical-align:middle;margin-left:4px;flex:none}.sp .ic{width:23px;height:23px;stroke-width:2.6}
+.notts .sp{display:none}.reading{background:#fff0b3;box-shadow:0 0 0 5px #fff0b3;border-radius:6px}.reading .sp{background:var(--ink);color:#fff}
+.btn{min-height:50px;border-radius:14px;padding:5px 20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.7}
+.btn.main{background:var(--you);color:#fff}.btn.sub{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}.btn:active,.oc:active,.card:active{transform:translateY(2px)}
+/* ホーム */
+#main.home{display:flex;flex-direction:column;gap:14px;padding:0 20px 12px}
+.hero{flex:1;min-height:0;display:flex;border-radius:26px;overflow:hidden;border:4px solid var(--ink);background:#e4ecfb}
+#hs{position:relative;flex:1;min-width:0;min-height:0;order:2}.hero header{flex:none;background:#fff;padding:0 34px;display:flex;flex-direction:column;justify-content:center;border-right:4px solid var(--ink)}
+.hero h1{font-size:44px;line-height:1.55}.hero .sub{font-size:20px;font-weight:700;color:var(--you)}#hs .tags{display:none}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gate button{width:100%;height:100%;min-height:132px;background:#fff;border-radius:22px;border:4px solid var(--ink);display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;column-gap:14px;padding:10px 20px}
+.gate .ic{width:52px;height:52px;grid-row:1/3;stroke-width:2.4}.gate strong{font-size:27px;line-height:1.7}.gate small{font-size:17px;line-height:1.7}.gate.b button{background:var(--yel)}.gate button:active{transform:translateY(2px)}
+.adult{align-self:center;min-height:40px;padding:0 18px;text-decoration:underline;text-underline-offset:5px;font-size:17px}
+/* ぶたい */
+#main.play{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0}
+#stage{position:relative;overflow:hidden;min-height:0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);background:#e4ecfb}
+.world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{bottom:44px}.tags .tag{position:absolute;bottom:8px;transform:translateX(-50%);background:#fff;border:2.5px solid var(--you);border-radius:9px;padding:0 10px;font-size:16px;font-weight:700;line-height:1.75;white-space:nowrap}.tag.ot{border-color:var(--ot)}
+.bub{position:absolute;padding:6px 16px 9px;width:max-content;font-size:20px;line-height:1.75;font-weight:700;animation:pop .22s ease-out}.bub .bs{position:absolute;left:-20px;top:-20px;overflow:visible;z-index:0}.bub>*{position:relative}
+.bub small{display:block;font-size:14px;line-height:1.7;font-weight:700;color:var(--you)}.bub.ot small{color:var(--ot)}.bub p.say{display:block}.bub small{padding-right:40px;min-height:28px}.bub .sp{position:absolute;right:-11px;top:-33px}.bub.small p{font-size:17px;font-weight:400}.bub.hard p{font-size:24px}.bub.quiet p,.bub.note p{font-weight:400}.bub .reading{background:none;box-shadow:none}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+#stage.drag{touch-action:none;cursor:grab}#stage.grab{cursor:grabbing}.hint{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border-radius:12px;padding:1px 16px;font-weight:700;white-space:nowrap;border:2.5px solid var(--ink)}.grab .hint{opacity:0}
+#panel{background:var(--pale);display:flex;flex-direction:column;min-height:0;height:min(356px,46vh);height:min(356px,46dvh)}
+#panel.tall{height:min(430px,54vh)}.pin{flex:1;min-height:0;padding:10px 24px 8px;display:flex;flex-direction:column}.pin .body{margin:auto 0;max-width:1080px;width:100%;align-self:center}
+.foot{display:flex;gap:14px;justify-content:center;padding:6px 20px 12px;flex:none}.foot .btn{min-width:210px}.hintline{min-height:50px;display:grid;place-items:center;color:var(--sub);font-weight:700}
+.ph{display:flex;justify-content:center;gap:8px;flex:none}.ph li{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.75;padding:0 12px 0 4px;border-radius:14px;color:var(--sub)}.ph i{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 0 0 2px var(--sub);line-height:1}.ph .on{background:var(--ink);color:#fff}.ph .on i{background:#fff;color:var(--ink)}.ph .was i{background:var(--sub);color:#fff}
+.big{font-size:23px;font-weight:700;text-align:center}.body>.big{display:flex;justify-content:center;align-items:center;margin-bottom:4px}.ld{text-align:center;font-size:17px;color:var(--sub)}
+.hd2{display:flex;justify-content:center;align-items:center;gap:12px}.hd2 small{background:var(--yel);border-radius:8px;padding:0 12px;font-weight:700}.hd2 h2{font-size:25px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.opts.n3{grid-template-columns:repeat(3,1fr)}
+.opt{display:flex;align-items:center;background:#fff;border-radius:16px;border:3px solid var(--ink);padding-right:6px}.oc{flex:1;min-width:0;min-height:66px;padding:5px 8px 5px 16px;font-weight:700;line-height:1.7;text-align:left}.oc small{display:block;font-weight:400;font-size:15px;color:var(--sub);line-height:1.6}.oc em{display:inline-flex;align-items:center;gap:2px;font-size:14px;color:var(--you);margin-left:8px;white-space:nowrap}.oc em .ic{width:17px;height:17px;stroke-width:4}
+.opt.reading{box-shadow:0 0 0 4px var(--yel)}.opt.chk .oc{display:flex;align-items:center;gap:12px}.opt.chk i{width:30px;height:30px;border-radius:8px;border:3px solid var(--ink);display:grid;place-items:center;flex:none}.opt.chk.on{background:#fff3c4}.opt.chk.on i{background:var(--you);color:#fff;border-color:var(--you)}.opt.chk .ic{width:20px;height:20px;stroke-width:5}
+.res{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch}.feel{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:8px 14px;border:3px solid var(--ot)}.feel .face{width:112px;flex:none}.feel small,.tip small,.term small{font-size:15px;font-weight:700;color:var(--ot);display:block;line-height:1.6}.feel strong{font-size:25px;line-height:1.6;display:block}
+.tip{background:#fff;border-radius:18px;padding:8px 18px;border:3px solid var(--ink)}.tip small,.term small{color:var(--you)}
+.term{background:#fff;border-radius:16px;border:3px solid var(--line);padding:4px 20px;max-width:900px;margin:6px auto 0}.term strong{font-size:21px;display:block}
+.dots{display:flex;gap:8px;justify-content:center;padding:4px 0}.dots i{width:13px;height:13px;border-radius:7px;box-shadow:inset 0 0 0 2.5px var(--ink)}.dots .on{width:34px;background:var(--ink)}.dots .was{background:var(--ink)}
+/* 選ぶ画面 */
+.menu{position:absolute;inset:0;padding:4px 24px 24px}.menu h2{font-size:22px;margin:8px 0 4px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cards.lab{grid-template-columns:1fr 1fr}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column}.card .ct{padding:4px 14px 10px;display:block}.card strong{display:block;font-size:20px;line-height:1.7}.card small{font-size:15.5px;line-height:1.65;color:var(--sub);display:block}.card .ty{color:var(--you);font-weight:700}
+.card em{position:absolute;right:8px;top:8px;background:var(--ink);color:#fff;border-radius:9px;padding:0 9px 0 5px;font-size:14px;line-height:1.9;display:flex;align-items:center;gap:3px}.card em .ic{width:17px;height:17px;stroke-width:5}
+.th{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:132px;background:#e9eefc;border-bottom:3px solid var(--ink);padding-top:12px;overflow:hidden;flex:none}.th .face{height:120px;width:120px}.lab .card{flex-direction:row;align-items:center}.lab .th{width:236px;height:auto;align-self:stretch;min-height:108px;border-bottom:0;border-right:3px solid var(--ink)}.wv{height:88px;margin-bottom:16px}.wv2{width:200px}
+.cards.rows{grid-template-columns:repeat(3,1fr);gap:12px 16px}.rows .card{flex-direction:row;align-items:stretch;min-height:104px}.rows .th{width:158px;height:auto;border-bottom:0;border-right:3px solid var(--ink);gap:0;padding-top:8px}.rows .th .face{width:80px;height:80px}.rows .ct{align-self:center;padding:4px 10px}.rows .card em{left:6px;right:auto;top:auto;bottom:6px}.big8{align-content:center;min-height:100%}.big8 .th{height:176px}.big8 .th .face{width:140px;height:140px}
+.mynote ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mynote li{background:#fff;border-radius:14px;padding:4px 16px;border:3px solid var(--you)}.mynote small{color:var(--you);font-weight:700}
+/* くらべる */
+#main.rev{display:flex;flex-direction:column;background:var(--pale);border-top:4px solid var(--ink)}.review{flex:1;min-height:0;padding:8px 24px 12px}.review h2{font-size:24px;text-align:center}.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:1080px;margin:8px auto}.cmp.n3{grid-template-columns:repeat(3,1fr)}
+.cmp article{background:#fff;border-radius:20px;border:3px solid var(--line);padding:10px 16px 14px;display:flex;flex-direction:column;gap:4px}.cmp article.on{border-color:var(--you);box-shadow:0 0 0 3px var(--you)}.mine{font-weight:700}.mine .say{display:flex;align-items:center}.arr{height:22px;display:grid;place-items:center;color:var(--sub)}.arr .ic{transform:rotate(90deg);width:22px}.thr{display:flex;gap:12px;align-items:center;flex:1}.thr .face{width:92px;flex:none}.thr small{color:var(--ot);font-weight:700;font-size:16px}.pick{align-self:stretch;margin-top:4px}
+.ex{max-width:1080px;margin:12px auto;background:#fff;border-radius:18px;padding:8px 20px;border:3px solid var(--line)}.ex h3{font-size:18px;color:var(--you)}.care{border-color:var(--ot);font-weight:700}.foot.solo{border-top:2px solid var(--line);padding-top:10px}
+/* 実験 */
+.labp{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;font-weight:700}.stp{display:flex;align-items:center;gap:8px}.stp button{width:52px;height:46px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 3px var(--ink);text-align:center;line-height:1}.stp b{min-width:74px;text-align:center;font-size:26px;line-height:1.3}.stp b small{font-size:17px;margin-left:3px}.stp input{width:72px;height:46px;text-align:center;border:3px solid var(--ink);border-radius:12px;font-weight:700;font-size:21px;background:#fff}
+.seg{display:flex;gap:6px}.seg button{min-height:46px;padding:0 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-size:16px;line-height:1.7}.seg [aria-pressed=true]{background:var(--ink);color:#fff}.out{background:#fff;border:3px solid var(--ot);border-radius:18px;padding:8px 20px;min-height:140px}.out>small{color:var(--ot);font-weight:700}.out strong{font-size:27px;line-height:1.6}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.part{background:#fff;border:3px dashed #8f9ac2;border-radius:16px;padding:4px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;min-height:76px}.part small{color:var(--sub);font-weight:700;font-size:15px;line-height:1.6}.part span{grid-column:1;font-weight:700}.part small span,.part em span{font-weight:inherit}.part em{grid-column:2;grid-row:1/3;font-weight:700;font-size:16px;border-radius:10px;padding:0 10px;color:var(--sub);display:flex;align-items:center;gap:4px}.part.on{border:3px solid var(--you);background:#eaf1ff}.part.on em{background:var(--you);color:#fff}.part em .ic{width:18px;height:18px;stroke-width:5}
+.ans{display:grid;gap:6px}.ans li{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:center;background:#fff;border-radius:14px;border:2px solid var(--line);padding:3px 14px 3px 8px}.ans em{font-weight:700;font-size:15.5px;border-radius:9px;text-align:center;box-shadow:inset 0 0 0 2px var(--sub);display:flex;justify-content:center;align-items:center;gap:3px}.ans .y em{background:var(--you);color:#fff;box-shadow:none}.ans em .ic{width:18px;height:18px;stroke-width:5}.ans mark{background:var(--yel);color:inherit;border-radius:7px;font-size:14px;padding:1px 8px;margin-left:10px}.ans p{font-size:17px;line-height:1.7}.ans+.tip{margin-top:8px}@media (orientation:landscape) and (min-height:501px){.ans{grid-template-columns:repeat(3,1fr);gap:10px}.ans.a2{grid-template-columns:1fr 1fr}.ans li{grid-template-columns:1fr;align-content:start;gap:2px;padding:7px 12px}.ans em{justify-self:start;padding:0 12px}.ans p{font-size:16px}}
+/* 説明 */
+#intro{position:fixed;inset:0;background:rgba(37,43,74,.55);display:grid;place-items:center;padding:16px;z-index:20}.ibox{width:min(820px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:28px;border:4px solid var(--ink);padding:16px 28px 22px;display:flex;flex-direction:column;gap:8px}
+.ih,.ifo{display:flex;align-items:center;justify-content:space-between}.skip{min-height:44px;font-size:17px}.ihd{font-size:29px;text-align:center;line-height:1.75;display:flex;justify-content:center;align-items:center}.itx{font-size:21px;justify-content:center}.ia{background:var(--bg);border-radius:20px;min-height:290px;display:grid;place-items:center;padding:14px}.ifo .btn{min-width:150px}
+.iv{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;justify-items:center}.iv.three{grid-template-columns:repeat(3,1fr)}.iv>div{display:flex;flex-direction:column;align-items:center;gap:14px}.iv .face{width:min(170px,24vw)}.iv b{font-size:21px;line-height:1.5}.mb{background:#fff;border:4px solid var(--you);border-radius:20px;padding:2px 20px;font-weight:700;font-size:21px}.mb.hard{border-radius:3px;outline:4px solid var(--you);outline-offset:4px;border-style:dashed;font-size:25px}.mb.note{border-radius:5px;background:#fff8dc}
+.is{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}.is li{background:#fff;border-radius:18px;border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:12px;min-height:220px}.is i{width:34px;height:34px;border-radius:17px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;line-height:1}.is .face{width:118px}.is b{font-size:21px}.fakeb{border:3px solid var(--ink);border-radius:12px;background:var(--yel);padding:4px 18px;font-weight:700}.ag .ic{width:84px;height:84px;color:var(--you)}
+.ik{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.ik li{background:#fff;border-radius:16px;padding:8px 14px;display:flex;gap:14px;align-items:center}.ik i{width:58px;height:58px;border-radius:14px;box-shadow:inset 0 0 0 3px var(--ink);display:grid;place-items:center;flex:none;font-size:27px;line-height:1}.ik .ic{width:36px;height:36px}.ik strong{font-size:21px;display:block;line-height:1.6}.ik div>span{font-size:16.5px;line-height:1.65;display:block}
+.adultp{position:absolute;inset:0;padding:0 14px 14px}.adultp article{background:#fff;border-radius:24px;padding:16px 32px 32px;max-width:900px;margin:auto;font-size:18px}.adultp h2{font-size:21px;margin-top:14px}.adultp ol,.adultp article>ul{padding-left:1.4em;list-style:decimal}.adultp article>ul{list-style:disc}.set{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px solid var(--line);padding:8px 0;font-weight:700}.fine{font-size:15px;color:var(--sub);margin-top:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:6px 22px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:30}#toast.on{opacity:1;transform:translate(-50%,0)}
+#ver{position:fixed;right:6px;bottom:2px;font-size:10px;color:var(--sub);pointer-events:none;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* タブレット縦 */
+@media (orientation:portrait){
+ .hero{flex-direction:column}.hero header{border-right:0;border-bottom:4px solid var(--ink);padding:4px 26px 10px;text-align:center}.hero h1 br{display:none}.lab .th{width:150px}.lab .th .face{width:88px;height:88px}.wv{height:64px}.wv2{width:130px}.cards.rows{grid-template-columns:1fr 1fr}.rows .th{width:170px}.big8{grid-template-columns:1fr 1fr!important}.big8 .th{height:172px}
+ #panel.tall{height:min(620px,53vh)}#panel{height:min(540px,46vh);height:min(540px,46dvh)}.gates{grid-template-columns:1fr;gap:12px}.gate button{min-height:104px}.hero h1{font-size:38px}.cards{grid-template-columns:repeat(3,1fr)}.res{grid-template-columns:1fr;gap:12px}.cmp.n3{grid-template-columns:1fr 1fr}.opts.n3{grid-template-columns:1fr}.labp{grid-template-columns:1fr;gap:10px}.out{min-height:118px}.opts{gap:12px}.oc{min-height:80px}.opts.n3 .oc{min-height:66px}
+}
+@media (orientation:landscape) and (max-width:1100px) and (min-height:501px){.rows .th{width:122px}.rows .th .face{width:64px;height:64px}.rows .ct{padding:4px 8px}.rows strong{font-size:18px}}
+@media (max-width:1100px){#now{font-size:18px}.hb{min-width:58px;padding:3px 5px}}
+/* スマホ縦 */
+@media (orientation:portrait) and (max-width:500px){
+ body{font-size:16px;line-height:1.75}#bar{padding:5px 8px;gap:6px;flex-wrap:wrap}#back{width:42px;height:42px;order:1}#tools{order:2;margin-left:auto;gap:4px}#now{order:3;flex-basis:100%;font-size:15.5px;gap:7px}#now b{font-size:12px;line-height:22px;padding:0 7px}.hb{height:44px;min-width:56px;padding:2px 4px}.hb .lb,.hb em{font-size:11px}.hb em{line-height:17px}.hb .ibx{height:21px}.hb .ic{width:19px;height:19px}
+ .sp{width:35px;height:35px;margin-left:2px}#main.home{padding:0 12px 8px;gap:8px}.hero header{padding:0 10px 4px;border-width:3px}.hero h1{font-size:24px}.hero .sub{font-size:14px}.gates{gap:8px}.gate button{min-height:74px;padding:4px 14px;border-width:3px;border-radius:16px}.gate .ic{width:38px;height:38px}.gate strong{font-size:20px}.gate small{font-size:14px}
+ #panel,#panel.tall{height:52vh;height:52dvh}.pin{padding:6px 12px}.pin .body{margin:auto 0}.ph{gap:2px}.ph li{font-size:12px;padding:0 7px 0 2px;gap:3px}.ph i{width:20px;height:20px;font-size:12px}.big{font-size:18px}.hd2 h2{font-size:19px}.hd2 small{font-size:14px}.opts,.opts.n3,.opts.n2{grid-template-columns:1fr;gap:7px}.oc,.opts.n3 .oc{min-height:46px;padding:2px 6px 2px 12px;line-height:1.6}.oc small{font-size:13px}.opt{border-width:2.5px;border-radius:13px}
+ .foot{padding:4px 12px 8px;gap:8px}.foot .btn{min-width:0;flex:1;padding:3px 8px;min-height:46px;font-size:15.5px}.feel .face{width:76px}.feel strong{font-size:20px}.feel,.tip{padding:5px 12px}.feel small,.tip small{font-size:13px}.bub{font-size:15px;padding:3px 10px 6px;line-height:1.65}.bub small{font-size:11.5px}.bub.small p{font-size:14px}.bub.hard p{font-size:17px}.tags .tag{font-size:12.5px;bottom:4px;border-width:2px}
+ .menu{padding:0 12px 20px}.menu h2{font-size:18px}.cards,.cards.lab{grid-template-columns:1fr 1fr;gap:10px}.cards.lab{grid-template-columns:1fr}.card .ct{padding:2px 9px 7px}.card strong{font-size:16px}.card small{font-size:13px}.th{height:92px;padding-top:8px}.th .face{height:84px;width:80px}.lab .th{width:130px;min-height:92px}.cards.rows{grid-template-columns:1fr;gap:8px}.rows .card{min-height:80px}.rows .th{width:140px}.rows .th .face{width:68px;height:68px}.big8 .th{height:100px}.big8 .th .face{width:78px;height:78px}.bub .sp{right:-8px;top:-31px}.wv{height:58px;margin-left:-6px}.wv2{width:118px}.card em{font-size:11.5px;right:4px;top:4px}
+.mynote ul{grid-template-columns:1fr}
+ .review{padding:4px 12px}.review h2{font-size:18px}.ld{font-size:14px}.cmp,.cmp.n3{grid-template-columns:1fr}.thr .face{width:70px}.row{padding:3px 0}.pl{flex-direction:column;align-items:flex-start;gap:2px}.seg{width:100%}.seg button{flex:1;font-size:13px;padding:0 4px;text-align:center;line-height:1.5}.stp button{height:42px}.out{padding:4px 14px;min-height:96px}.out strong{font-size:20px}.parts{grid-template-columns:1fr;gap:7px}.part{min-height:58px;padding:1px 12px}.hint{font-size:13px;bottom:32px}.out{order:-1}
+ .ans li{grid-template-columns:1fr;gap:2px;padding:6px 12px}.ans em{justify-self:start;padding:0 10px;font-size:13px}.ans p{font-size:15px}#intro{padding:8px}.ibox{padding:10px 14px 14px;border-radius:20px}.ihd{font-size:20px}.itx{font-size:16.5px}.ia{min-height:200px;padding:10px}.iv{gap:8px}.mb{font-size:15px;padding:0 10px;border-width:3px}.mb.hard{font-size:17px}.iv b{font-size:16px}.is{gap:7px}.is li{min-height:160px;padding:7px 4px}.is .face{width:76px}.is b{font-size:15px}.fakeb{padding:2px 8px}.ag .ic{width:56px;height:56px}.ik{grid-template-columns:1fr;gap:7px}.ik i{width:44px;height:44px;font-size:20px}.ik .ic{width:27px;height:27px}.ik strong{font-size:17px}.ik div>span{font-size:14px}.ifo .btn{min-width:110px}
+ .adultp{padding:0 8px 8px}.adultp article{padding:8px 16px 28px;font-size:16px}
+}
+/* スマホ横：左にぶたい、右に手もと */
+@media (orientation:landscape) and (max-height:500px){
+ body{font-size:15px;line-height:1.7}#bar{padding:3px 8px;gap:6px}#back{width:40px;height:40px;border-radius:11px}#now{font-size:15px}#now b{font-size:12px;line-height:22px;padding:0 7px}.hb{height:40px;min-width:50px;padding:1px 4px}.hb .lb,.hb em{font-size:10.5px}.hb em{line-height:16px}.hb .ibx{height:19px;font-size:15px}.hb .ic{width:18px;height:18px}.sp{width:35px;height:35px;margin-left:2px}
+ #main.home{padding:0 10px 4px;gap:5px}.hero{border-width:3px;border-radius:16px}.hero header{padding:0 14px;border-width:3px}.hero h1{font-size:21px}.hero .sub{font-size:13px}.gates{gap:8px}.gate button{min-height:68px;padding:2px 10px;border-width:3px;border-radius:14px;column-gap:8px}.gate .ic{width:32px;height:32px}.gate strong{font-size:17px}.gate small{font-size:12px;line-height:1.6}.adult{position:absolute;right:20px;top:8px;background:#fff;border-radius:10px;font-size:13px;min-height:36px;padding:0 10px}
+ #main.play{grid-template-rows:none;grid-template-columns:47% 1fr}#stage{border-bottom:0;border-right:4px solid var(--ink)}#panel,#panel.tall{height:auto;border-top:4px solid var(--ink)}.pin{padding:3px 12px}.ph{gap:0}.ph li{font-size:11.5px;padding:0 6px 0 1px;gap:3px}.ph i{width:18px;height:18px;font-size:11px}.big{font-size:16px}.hd2 h2{font-size:17px}.hd2 small{font-size:12.5px}.opts,.opts.n3,.opts.n2{grid-template-columns:1fr;gap:5px}.oc{min-height:40px;padding:1px 4px 1px 10px;line-height:1.55}.oc small{font-size:12px}.opt{border-width:2.5px;border-radius:11px}
+ .foot{padding:3px 10px 5px;gap:8px}.foot .btn{min-width:0;flex:1;min-height:40px;padding:1px 8px;font-size:14.5px}.hintline{min-height:40px}.res{grid-template-columns:1fr;gap:6px}.feel .face{width:60px}.feel strong{font-size:17px}.feel,.tip{padding:2px 10px;border-radius:12px}.feel small,.tip small{font-size:12px}.bub{font-size:14px;padding:2px 10px 5px;line-height:1.6}.bub small{font-size:11px}.bub.small p{font-size:13px}.bub.hard p{font-size:16px}.tags .tag{font-size:12px;bottom:4px;border-width:2px}
+ .menu{padding:0 14px 14px}.menu h2{font-size:16px;margin:2px 0}.cards{gap:9px}.card .ct{padding:1px 9px 5px}.card strong{font-size:15px}.card small{font-size:12px}.th{height:76px;padding-top:6px}.th .face{height:70px;width:70px}.lab .th{width:140px;min-height:76px}.cards.rows{grid-template-columns:1fr 1fr;gap:7px}.rows .card{min-height:70px}.rows .th{width:122px}.rows .th .face{width:58px;height:58px}.big8{min-height:0}.big8 .th{height:76px}.big8 .th .face{width:66px;height:66px}.wv{height:50px}.wv2{width:120px}.card em{font-size:11px;right:4px;top:4px}
+ .review{padding:2px 14px}.review h2{font-size:17px}.ld{font-size:13px}.cmp article{padding:5px 12px 8px}.thr .face{width:60px}.labp{grid-template-columns:1fr;gap:4px}.row{padding:1px 0}.stp button{height:38px}.stp b{font-size:20px}.seg button{min-height:38px;font-size:12px;padding:0 5px;line-height:1.5}.pl{gap:4px}.out{padding:2px 12px;min-height:80px}.out strong{font-size:18px}.parts{grid-template-columns:1fr;gap:5px}.part{min-height:50px;padding:0 10px}.part small{font-size:12px}.part em{font-size:13px}.hint{font-size:12px;bottom:28px}.out{order:-1}.ia{flex:none}.iv b{line-height:1.3}
+ .ans li{grid-template-columns:1fr;gap:1px;padding:3px 10px}.ans em{justify-self:start;padding:0 8px;font-size:12px}.ans p{font-size:14px}#intro{padding:5px}.ibox{padding:5px 16px 8px;gap:2px;border-radius:16px;width:min(760px,100%)}.ihd{font-size:18px}.itx{font-size:14.5px;line-height:1.6}.ia{min-height:0;padding:6px}.iv{gap:8px}.iv>div{gap:5px}.iv .face{width:70px}.mb{font-size:14px;padding:0 10px;border-width:3px}.mb.hard{font-size:15px;margin-top:4px}.iv b{font-size:14px}.is{gap:8px}.is li{min-height:0;padding:4px}.is .face{width:62px}.is b{font-size:14px}.is i{width:24px;height:24px}.ag .ic{width:48px;height:48px}.ik{gap:6px}.ik li{padding:2px 8px}.ik i{width:38px;height:38px;font-size:17px;border-radius:10px}.ik .ic{width:24px;height:24px}.ik strong{font-size:15px}.ik div>span{font-size:12.5px}.skip,.ifo .btn{min-height:38px;font-size:14px;padding:0 14px}
+ .adultp article{padding:4px 18px 20px;font-size:15px}.adultp h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <button type="button" id="back" aria-label="もどる" hidden></button>
+    <div id="now" role="status" aria-live="polite"><b>いま</b><span></span></div>
+    <div id="tools">
+      <button type="button" id="tts" class="hb"><i class="ibx"></i><span class="lb"></span><em></em></button>
+      <button type="button" id="ruby" class="hb"><i class="ibx"><b>あ</b></i><span class="lb"></span><em></em></button>
+      <button type="button" id="snd" class="hb"><i class="ibx"></i><span class="lb"></span><em></em></button>
+      <button type="button" id="help" class="hb"><i class="ibx"></i><span class="lb"></span></button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="intro" hidden></div>
+<div id="toast" role="status"></div>
+<div id="ver">20261223</div>
+<script>
+// ── ふりがな：書きことばの辞書から自動でつける。{漢字|かな} と書けば、その場だけ読みを変えられる ──
+const DICT_SRC=`出せだ,せ 出さだ,さ 組みく,み 今回こんかい 授業中じゅぎょうちゅう 急にきゅう,に 急だきゅう,だ お礼お,れい 求もと 正直しょうじき その場その,ば 相手や場あいて,や,ば 回っまわ,っ 元気げんき 行動こうどう 話のはなし,の 話をはなし,を 話がはなし,が 話なはなし,な 図書室としょしつ 店員てんいん お客おきゃく 借か 貸か 用件ようけん 事情じじょう 身ぶりみ,ぶり 放課後ほうかご 無理むり 代わりか,わり 案あん 予定よてい 折お 残念ざんねん 静しず 作業さぎょう 自然しぜん 表情ひょうじょう 接せっ 様子ようす 距離きょり 遠とお 星ほし 棚たな 品物しなもの 工作こうさく 案内あんない 失礼しつれい 申もう 通路つうろ 通とお 腕うで 準備じゅんび 反応はんのう 閉し 寒さむ 働き方はたらきかた 働はたら 部品ぶひん 範囲はんい 敬語けいご 敬意けいい 丁寧語ていねいご 都合つごう 頼たの 色えんぴついろ,えんぴつ 立場たちば 冷つめ 過す 土曜日どようび 自由じゆう 減へ 左右さゆう 以上いじょう 体験たいけん 教科きょうか 国語科こくごか 国語こくご 応おう 言葉遣ことばづか 道徳科どうとくか 礼儀れいぎ 相互理解そうごりかい 寛容かんよう 自立活動じりつかつどう 人間関係にんげんかんけい 形成けいせい 登場人物とうじょうじんぶつ 測定そくてい 印しるし 閉じと,じ 下がさ,が 来てき,て 来なこ,な 後ろうし,ろ 何のなん,の 何ですなん,です 中くらいちゅう,くらい 間の取ま,の,と 一歩いっぽ 集合しゅうごう 集合場所しゅうごうばしょ 出来事できごと 机つくえ
+一人ひとり 二人ふたり 大人おとな 友だちとも,だち 今日きょう 明日あした 何回なんかい 何度なんど 何人なんにん 何なに 上手じょうず 本当ほんとう 本物ほんもの 本名ほんみょう 本人ほんにん
+送おく 広ひろ 投稿とうこう 写真しゃしん 写うつ 写り込うつりこ 個人情報こじんじょうほう 個人こじん 情報じょうほう 返信へんしん 返事へんじ 連絡れんらく 課金かきん 相談先そうだんさき 相談そうだん 練習中れんしゅうちゅう 練習用れんしゅうよう 練習れんしゅう 架空かくう 画面がめん
+見み 見方みかた 人ひと 考かんが 選えら 前まえ 後あと 先さき 言い 言葉ことば 話はな 聞き 書か 読よ 読み上げよ,み,あ,げ 知し 名前なまえ 名札なふだ 学校がっこう 中学校ちゅうがっこう 中学生ちゅうがくせい 小学生しょうがくせい 校門こうもん 町まち 町名ちょうめい 住所じゅうしょ 電話でんわ 電話番号でんわばんごう 番号ばんごう
+顔かお 体からだ 場所ばしょ 場面ばめん 位置情報いちじょうほう 位置いち 公開こうかい 公開範囲こうかいはんい 全体ぜんたい 全部ぜんぶ 全国ぜんこく 拡散かくさん 拡散希望かくさんきぼう 発信はっしん 発信元はっしんもと 肖像権しょうぞうけん 権利けんり 信しん 信用しんよう 用語ようご
+保存ほぞん 消け 残のこ 元もと 増ふ 数かず 回数かいすう 世界中せかいじゅう 世界せかい 家いえ 家の人いえ,の,ひと 家族かぞく 担任たんにん 先生せんせい 保健室ほけんしつ 部活ぶかつ 帰かえ 班はん 発表はっぴょう 絵え 気持きも 気き 文字もじ 文ぶん 受う 受け取うけと 受付うけつけ 夜よる 朝あさ
+会あ 知り合しりあ 秘密ひみつ 約束やくそく 返かえ 続つづ 断ことわ 何なに 方かた 方法ほうほう 使つか 使い方つかいかた 使いかたつか,いかた 自分じぶん 相手あいて 悪わる 悪口わるぐち 正ただ 正確せいかく 違ちが 同おな 別べつ 次つぎ 次々つぎつぎ 今いま 今度こんど 少すこ 多おお 大おお 大きおお,き 大切たいせつ 大事だいじ 小ちい 強つよ 好す 楽たの 思おも 思い出おも,い,で 伝つた 決き 出で 出すだ,す 出しだ,し 出るで,る 出たで,た 出なで,な 出てで,て
+買か 円えん 金きん お金お,かね 割合わりあい 必かなら 引ひ 限定げんてい 商品しょうひん 消費者しょうひしゃ 消費生活しょうひせいかつ 契約けいやく 未成年みせいねん 保護者ほごしゃ 同意どうい 支払しはら 料金りょうきん 無料むりょう 通話料つうわりょう 残ざん 財布さいふ
+広告こうこく 日付ひづけ 休やす 休みやす,み 確たし 急いそ 慌あわ 落ち着おちつ 落お 止と 待ま 時間じかん 間あいだ 用事ようじ 終お 始はじ 最初さいしょ 最後さいご 最近さいきん 説明せつめい 問題もんだい 答こた 正解せいかい 理由りゆう 結果けっか 状態じょうたい 態度たいど 道徳どうとく 安全あんぜん 安心あんしん 不安ふあん 心配しんぱい 危険きけん 危あぶ 怖こわ 困こま 助たす 助言じょげん 手て 手伝てつだ 指ゆび 声こえ 音おと 目め 口くち 心こころ 頭あたま 力ちから
+開ひら 押お 進すす 戻もど 飛と 動うご 動きうご,き 試ため 入はい 入れい,れ 入口いりぐち 入り口い,り,ぐち 触さわ 変か 作つく 作り直つくりなお 直なお 切き 切り取き,り,と 貼は 隠かく 載の 登録とうろく 設定せってい 表示ひょうじ 機能きのう 送信そうしん 受信じゅしん 新あたら 古ふる 特定とくてい 自動じどう 解決かいけつ 事例じれい 出典しゅってん 教科書きょうかしょ 授業じゅぎょう 技術ぎじゅつ 家庭かてい 分野ぶんや 生徒せいと 教室きょうしつ 目的もくてき 流なが 流れなが,れ 例れい 選択肢せんたくし 端末たんまつ 通信つうしん 記録きろく 氏名しめい 公的機関こうてききかん 公的こうてき 機関きかん 確認かくにん 参考さんこう 文部科学省もんぶかがくしょう 法務省ほうむしょう 警察けいさつ 警察庁けいさつちょう 消費者庁しょうひしゃちょう 総務省そうむしょう 子供こども 人権じんけん 緊急きんきゅう 都道府県とどうふけん 平日へいじつ 午前ごぜん 午後ごご 平成へいせい 令和れいわ 年末年始ねんまつねんし 年中無休ねんじゅうむきゅう
+実際じっさい 実在じつざい 団体だんたい 関係かんけい 似に 種たね 風かぜ 花はな 空そら 草くさ 度ど 回かい 枚まい 組くみ 件けん 目的地もくてきち 向む 向こうむ,こう 外そと 中なか 上うえ 下した 横よこ 近ちか 周まわ 周りまわ,り 側がわ 他ほか 仲なか 仲間なかま 仲良なかよ 仕組しく 仕方しかた 起お 起きお,き 気分きぶん 天気てんき 食た 食べ物た,べ,もの 犬いぬ 猫ねこ 本ほん 誕生日たんじょうび 趣味しゅみ 制服せいふく 背景はいけい 証拠しょうこ 不思議ふしぎ 偽にせ 偽名ぎめい 内容ないよう 意味いみ 意見いけん 質問しつもん 言い方い,い,かた 言い返いいかえ 謝あやま 許ゆる 責せ 泣な 笑わら 笑顔えがお 怒おこ 悲かな 苦くる 重おも 軽かる 早はや 速はや 遅おそ 長なが 短みじか 高たか 安やす 低ひく 同時どうじ 一度いちど 一番いちばん 一回いっかい 一いち 二に 三さん 四よん 毎日まいにち 毎回まいかい 週しゅう 昼ひる 名な 著作権ちょさくけん 無断むだん 勝手かって 撮と 撮影さつえい 姿すがた 紙かみ 図ず 字じ 色いろ 形かたち 線せん 点てん 丸まる 場合ばあい 時とき 事こと 物もの 者もの 所ところ 私わたし 君きみ 達たち 夢ゆめ 秋あき 冬ふゆ 春はる 夏なつ 雪ゆき 雨あめ 月つき 日ひ 火ひ 水みず 木き 土つち 会話かいわ 人形にんぎょう 初はじ 初めてはじ,めて 覚おぼ 忘わす 守まも 教おし 習なら 学まな 育そだ 集あつ 集まりあつ,まり 配くば 渡わた 持も 取と 置お 立た 座すわ 歩ある 走はし 遊あそ 休憩きゅうけい 深呼吸しんこきゅう 呼吸こきゅう 吸す 吐は 息いき 合あ 合わせあ,わせ 比くら 調しら 探さが 見つみ,つ 引用いんよう 含ふく 当あ 当直とうちょく 音声案内おんせいあんない 対応たいおう 緊張きんちょう 以外いがい 必要ひつよう 有料ゆうりょう 民法みんぽう 国くに 市し 県けん 村むら 村人むらびと 部分ぶぶん 部ぶ 生活せいかつ 生い 生まれう,まれ 性せい 可能かのう 能力のうりょく 番ばん 年とし 売う 専用せんよう 感かん 足た 請求せいきゅう 金額きんがく 親切しんせつ 分ぶん 通かよ 通常つうじょう 合図あいず 回目かいめ 外すはず,す 一部いちぶ 問もん 機械きかい 願ねが 警告けいこく 警告音けいこくおん 全員ぜんいん 用意ようい 各かく 犯罪被害者はんざいひがいしゃ 白書はくしょ 一覧いちらん 国民生活こくみんせいかつ 子どもこ,ども 版はん 二人組ふたりぐみ 相談室そうだんしつ 昼休ひるやす 階かい 表現ひょうげん 腹はら 行い 来く 順番じゅんばん 失敗しっぱい 糸いと 毛け 顔写真かおじゃしん 台だい 本人確認ほんにんかくにん 画像がぞう 動画どうが 制限せいげん 上限じょうげん 半分はんぶん 半はん 給食きゅうしょく 弁当べんとう 飲の 飲み物の,み,もの 道みち 道具どうぐ 席せき 列れつ 主語しゅご 向きむ,き 横向よこむ 縦向たてむ 縦たて 校長こうちょう 校庭こうてい 運動会うんどうかい 美術部びじゅつぶ 美術びじゅつ 料理りょうり 音楽おんがく 地図ちず 絵文字えもじ 電車でんしゃ 駅えき 公園こうえん 店みせ 会社かいしゃ 仕事しごと 社会しゃかい 国民生活こくみんせいかつ 指導しどう 要領ようりょう 学習がくしゅう 解説かいせつ 編へん 合成ごうせい 音声おんせい 声だけこえ,だけ 運営うんえい 事務じむ 開発かいはつ 利用りよう 提供ていきょう 制作せいさく 許可きょか`;
+const KAN=/[\u4e00-\u9fff々]/;
+const DICT=new Map();let DMAX=1;
+for(const e of DICT_SRC.split(/\s+/)){
+  // 「友だちとも,だち」のようなカンマつきは、かなを含む見出し語（区切りごとに読みを当てる）
+  let m;
+  if(e.includes(',')){
+    const parts=e.split(',');
+    let i=0;while(i<parts[0].length&&parts[0].slice(i).length>0){const h=parts[0].slice(0,i+1),r=parts[0].slice(i+1);if(r&&!KAN.test(r)){const seg=h.match(/[\u4e00-\u9fff々]+|[^\u4e00-\u9fff々]+/g);const rd=[r,...parts.slice(1)];if(seg.length===rd.length&&seg.every((s,k)=>KAN.test(s)||s===rd[k])){m=[h,seg.map((s,k)=>KAN.test(s)?{t:s,r:rd[k]}:{t:s})];break}}i++}
+    if(!m){console.error('辞書',e);continue}
+  }else{const k=e.match(/^(.*[\u4e00-\u9fff々])([ぁ-んー]+)$/);if(!k){console.error('辞書',e);continue}
+    if(/[ぁ-ん]/.test(k[1])){// 送りがなをはさむ語（写り込うつりこ など）
+      const seg=k[1].match(/[\u4e00-\u9fff々]+|[ぁ-ん]+/g);const re=new RegExp('^'+seg.map(s=>KAN.test(s)?'(.+?)':s).join('')+'$');const x=k[2].match(re);if(!x){console.error('辞書',e);continue}let n=1;m=[k[1],seg.map(s=>KAN.test(s)?{t:s,r:x[n++]}:{t:s})];
+    }else m=[k[1],[{t:k[1],r:k[2]}]];}
+  if(!DICT.has(m[0]))DICT.set(m[0],m[1]);DMAX=Math.max(DMAX,m[0].length);
+}
+DICT.set('表す',[{t:'表',r:'あらわ',x:1},{t:'す'}]);
+for(const[k,r]of[['1本','ぽん'],['一本','ぽん']])DICT.set(k,[{t:k[0]},{t:'本',r,x:1}]);DICT.set('1本分',[{t:'1'},{t:'本',r:'ぽん',x:1},{t:'分',r:'ぶん',x:1}]);DICT.set('5歩',[{t:'5'},{t:'歩',r:'ほ',x:1}]);
+const tokCache=new Map();
+function toks(s){
+  s=String(s);if(tokCache.has(s))return tokCache.get(s);
+  const out=[];let i=0;const push=t=>{const l=out[out.length-1];if(l&&!l.r&&!t.r)l.t+=t.t;else out.push({...t})};
+  while(i<s.length){
+    if(s[i]==='{'&&s.indexOf('}',i)>0){const j=s.indexOf('}',i),[t,r]=s.slice(i+1,j).split('|');push({t,r,x:1});i=j+1;continue}
+    const num=s.slice(i).match(/^[0-9０-９]+(年|月|日|時間|時|分|秒)/);
+    if(num&&num[1]!=='時間'){push({t:num[0]});i+=num[0].length;continue}
+    const nin=s.slice(i).match(/^([0-9]+)人/);if(nin){push({t:nin[1]});push({t:'人',r:'にん',x:1});i+=nin[0].length;continue}
+    let hit=0;
+    for(let n=Math.min(DMAX,s.length-i);n>0;n--){const w=s.substr(i,n);if(DICT.has(w)){DICT.get(w).forEach(push);i+=n;hit=1;break}}
+    if(!hit){push({t:s[i]});i++}
+  }
+  tokCache.set(s,out);return out;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 文節らしい所でだけ折り返す（かな→漢字・カタカナ・「 の境目、句読点の後）
+function R(s){
+  const units=[];
+  for(const t of toks(s)){if(t.r)units.push({c:t.t,h:`<ruby>${esc(t.t)}<rt>${t.r}</rt></ruby>`});else for(const ch of t.t)units.push({c:ch,h:ch==='\n'?'<br>':esc(ch)})}
+  const chunks=[];let cur={c:'',h:''};
+  const flush=()=>{if(cur.c)chunks.push(cur);cur={c:'',h:''}};
+  units.forEach((u)=>{
+    if(u.c==='\n'){flush();chunks.push({c:'',h:'<br>',br:1});return}
+    const p=cur.c.slice(-1);
+    if(p){
+      const punct=/[、。！？]/.test(p)?!/[、。！？」』）]/.test(u.c):/[」』）]/.test(p)&&!/[、。！？」』）とのをにがはもでかよね]/.test(u.c);
+      const kana=/[ぁ-んー]/.test(p)&&/[\u4e00-\u9fffァ-ヶA-Z0-9「『（]/.test(u.c)&&!/(^|[^ぁ-ん])[「『（]?[おご]$/.test(cur.c)&&u.c!=='方'&&!(p==='ー'&&/[ァ-ヶ]/.test(u.c));
+      if(punct||kana)flush();
+    }
+    cur.c+=u.c;cur.h+=u.h;
+  });flush();
+  return chunks.map(k=>k.br?k.h:k.c.length<=14?`<span class="w">${k.h}</span>`:k.h).join('');
+}
+// 読み上げ用。読みがゆれやすい漢字は、ふりがなのほうを読ませる
+const AMB=/^(人|家|方|何|後|前|中|外|今日|明日|大人|一人|二人|開|金|他|上|下|種|側|間|元|数|班|市|私|止|空|町|出|入|体|本名)$/;
+const P=s=>toks(s).map(t=>t.r&&(AMB.test(t.t)||t.x)?t.r:t.t).join('').replace(/SNS/g,'エスエヌエス').replace(/([。！？、])\n/g,'$1').replace(/\n/g,'。').replace(/[「」『』（）]/g,' ').replace(/→/g,'、');
+const Yomi=s=>toks(s).map(t=>t.r||t.t).join('');
+
+// ── 登場人物（すべて架空）。右向きにかいて、相手役は左右を反対にする。足もとが (0,0) ──
+const C={ink:'#252b4a',you:'#2459c4',ot:'#c2560c',yel:'#ffd34d',paper:'#ffffff',line:'#8f9ac2'};
+const WHO={
+  you:{n:'あなた',skin:'#f6d2b0',hair:'short',hc:'#4b3527',top:'#3f78dc',in:'#ffffff',leg:'#3a4166'},
+  nemo:{n:'ネモ',skin:'#f0c39b',hair:'bob',hc:'#2f2a3a',top:'#ee8a3c',in:'#ffffff',leg:'#3a4166'},
+  ruto:{n:'ルト',skin:'#e3b187',hair:'spiky',hc:'#7b4a24',top:'#4f9d62',in:'#ffffff',leg:'#3a4166'},
+  pino:{n:'ピノ',skin:'#f7d7bb',hair:'pony',hc:'#9a5b34',top:'#9471c9',in:'#ffffff',leg:'#3a4166',glass:1},
+  kunugi:{n:'クヌギ先生',skin:'#edc198',hair:'side',hc:'#35343c',top:'#2f8a86',in:'#fff3d0',leg:'#5b5148',tie:1},
+  shiori:{n:'図書室の先生',skin:'#f4cda8',hair:'bun',hc:'#5d4438',top:'#c65f72',in:'#fff3d0',leg:'#4a4f66'},
+  ten:{n:'店員さん',skin:'#eec29c',hair:'cap',hc:'#3b3140',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#2f8a5e'},
+  regi:{n:'店員さん',skin:'#f6d2b0',hair:'cap',hc:'#84502f',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#c2560c'},
+  kyaku:{n:'ほかのお客さん',skin:'#efc8a4',hair:'grey',hc:'#b9bccb',top:'#7d8fbf',in:'#fff3d0',leg:'#5b5148'}
+};
+const HAIR={
+  short:['','M-56 9C-67-48-32-67 4-65C45-63 63-35 54-3C51-17 45-26 37-33C20-22-6-20-24-29C-30-20-36-8-38 7C-43-4-52-2-56 9Z'],
+  bob:['M-59-10C-64-72 62-74 58-6L61 32C54 47 38 46 33 38L-38 42C-58 50-68 36-59-10Z','M-57 14C-66-48-30-67 4-65C47-63 63-32 56 14C50 6 48-8 46-20C24-13-10-13-30-23C-34-8-37 10-41 28C-52 30-57 24-57 14Z'],
+  spiky:['','M-55 8L-67-12-56-21-66-43-45-45-43-68-22-58-8-78 8-61 31-73 35-54 56-52 50-34 63-21 53-4 42-28 26-19 12-33-6-19-22-33-33-12-37 8C-43-4-51-2-55 8Z'],
+  pony:['M-40-34C-86-52-104-8-88 36C-83 50-70 46-68 32C-64 10-58-6-42-14Z','M-56 9C-67-48-32-67 4-65C45-63 63-35 55 2C52-12 44-24 30-34C14-18-14-12-36-12C-37-4-38 2-39 10C-44 0-52 0-56 9Z'],
+  side:['','M-56 9C-67-46-34-67 6-67C47-65 63-36 54-1C51-14 46-24 40-31C28-35 12-40-4-42C-14-31-26-26-35-22C-37-10-38 0-40 9C-46-2-52 0-56 9Z'],
+  bun:['M-70-46a24 24 0 1 0 46-14a24 24 0 1 0-46 14Z','M-56 12C-67-48-32-67 4-65C45-63 63-35 55 6C52-14 42-32 22-42C0-24-24-14-37-10C-38 0-39 6-41 14C-46 4-52 4-56 12Z'],
+  cap:['','M-55 10C-60-14-56-28-50-36L48-36C55-26 55-14 53-6C50-14 46-20 42-24L-32-22C-36-10-37 0-39 9C-45 0-51 2-55 10Z'],
+  grey:['','M-56 11C-70 0-70-18-60-27C-66-46-48-60-34-58C-26-74-4-76 6-67C22-76 42-68 44-55C60-50 64-30 56-20C60-10 56-2 53 0C50-14 44-24 36-31C18-24-8-24-26-30C-32-20-36-8-38 8C-43-2-51 0-56 11Z']
+};
+const MOOD={
+  happy:{w:'うれしい',a:-.25,by:-3,es:1,mc:1,mo:.6,ck:1,pose:'open'},
+  relief:{w:'ほっとした',a:-.35,by:-1,es:1,mc:.8,ck:.7,pose:'heart'},
+  normal:{w:'ふつう',mc:.2},
+  worry:{w:'困った',a:-1,mc:-.45,mw:.75,sweat:1,tilt:5,pose:'clasp'},
+  surprise:{w:'びっくり',a:-.25,by:-10,eo:1.4,mo:.75,mw:.5,mc:0,pose:'guard'},
+  sad:{w:'悲しい',a:-1.15,eo:.7,mc:-.9,tilt:11,ly:4},
+  upset:{w:'むっとした',a:1,by:3,eo:.72,mc:-.7,pose:'cross'},
+  puzzled:{w:'よくわからない',a:-.2,asym:1,mc:-.15,mw:.6,tilt:-9,q:1,pose:'chin'},
+  firm:{w:'しんけん',a:.35,by:1,mc:-.1},
+  shy:{w:'言いにくい',a:-.8,eo:.8,mc:-.2,mw:.6,tilt:10,ly:4,lx:3}
+};
+const M0={a:0,by:0,eo:1,es:0,mc:.2,mo:0,mw:1,ck:0,tilt:0,sweat:0,lx:0,ly:0,q:0,asym:0};
+// 腕：[後ろのひじ, 後ろの手, 前のひじ, 前の手]
+const POSE={
+  down:[-55,-146,-50,-106,55,-146,50,-106],open:[-60,-146,-62,-108,70,-148,98,-176],offer:[-55,-146,-50,-106,74,-150,112,-166],
+  pray:[-42,-138,26,-176,62,-140,36,-178],raise:[-55,-146,-50,-106,74,-226,80,-296],wave:[-55,-146,-50,-106,76,-172,98,-222],
+  chin:[-46,-136,30,-140,58,-146,36,-206],cross:[-54,-142,34,-150,56,-140,-30,-158],guard:[-72,-156,-66,-204,72,-156,72,-204],
+  clasp:[-54,-140,8,-126,58,-140,20,-124],heart:[-55,-146,-50,-106,58,-144,14,-172],show:[-52,-142,40,-160,66,-146,84,-176]
+};
+const PROP={
+  pen:'<g transform="rotate(28)"><rect x="-5" y="-40" width="10" height="46" rx="3" fill="#fff"/><path d="M-5-40h10l-5-12Z" fill="#c9cfe4"/><rect x="-5" y="-6" width="10" height="12" rx="3" fill="#2459c4"/></g>',
+  book:'<g transform="rotate(-6)"><path d="M-30-46h56v66h-56Z" fill="#5aa7a0"/><path d="M26-46l-18 0 18 18Z" fill="#fff"/><path d="M-20-24h30M-20-10h22" stroke-width="4"/></g>',
+  card:'<g><rect x="-34" y="-52" width="68" height="50" rx="7" fill="#ffd34d"/><path d="M0-42v18M0-15v1" stroke-width="7" stroke-linecap="round"/></g>',
+  photo:'<g><rect x="-22" y="-62" width="44" height="66" rx="7" fill="#252b4a"/><rect x="-16" y="-54" width="32" height="46" rx="2" fill="#fff"/><rect x="-7" y="-42" width="14" height="28" rx="4" fill="#ffd34d" stroke-width="2.5"/><path d="M-4-42v-6h8v6" fill="#c2560c" stroke-width="2.5"/></g>',
+  receipt:'<g><path d="M-20-62h40v64l-7-6-6 6-7-6-7 6-6-6-7 6Z" fill="#fff"/><path d="M-11-48h22M-11-36h22M-11-24h12" stroke-width="3.5"/><circle cx="22" cy="6" r="10" fill="#e2b04a"/></g>',
+  ball:'<g><circle r="22" cx="6" cy="8" fill="#fff"/><path d="M-6-6q14 12 6 32M22-6q-14 10-8 30M-14 10h42" fill="none" stroke-width="2.5"/></g>',
+  box:'<g><rect x="-34" y="-34" width="62" height="44" rx="4" fill="#dcb888"/><path d="M-34-16h62M-3-34v18" stroke-width="3"/></g>'
+};
+class Person{
+  constructor(who,face=1){this.o=WHO[who];this.face=face;this.cur={...M0,...this.arr(POSE.down),lean:0,mouthT:0};this.tgt={...this.cur};this.moodName='normal';this.blink=1+Math.random()*3;this.t=Math.random()*9;this.talkT=0;this.prop='';this.x=this.tx=0;this.hop=0;
+    const o=this.o,h=HAIR[o.hair],k=C.ink;
+    this.html=`<g class="pp"><g class="hd"><path d="${h[0]||'M0 0'}" fill="${o.hc}" stroke="${k}" stroke-width="3.5"/></g>
+<g class="ub0"><g class="ab"><path class="ao"/><path class="ai" stroke="${o.top}"/><circle class="ah" r="12.5" fill="${o.skin}"/></g></g>
+<path d="M-38-112L-40-8Q-40 0-32 0H-10Q-4 0-4-8L0-84 4-8Q4 0 12 0H36Q46 0 42-10L38-112Z" fill="${o.leg}" stroke="${k}" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M-42-2q0-13 14-13h18q8 0 8 13Z M4-2q0-13 12-13h16q18 0 18 13Z" fill="#fff" stroke="${k}" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="ub"><path d="M-46-178Q-44-204-16-208H18Q46-204 47-178L43-98Q2-90-41-98Z" fill="${o.top}" stroke="${k}" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M-10-210L6-174 24-210Z" fill="${o.in}" stroke="${k}" stroke-width="3" stroke-linejoin="round"/>${o.tie?`<path d="M3-196l8 0 3 9-4 30-4 5-5-5 0-30Z" fill="#7a3d62"/>`:''}${o.apron?`<path d="M-24-172H32L40-96Q2-88-36-96Z" fill="${o.apron}" stroke="${k}" stroke-width="3" stroke-linejoin="round"/><path d="M-24-172L-16-207M32-172L24-207" stroke="${k}" stroke-width="3"/><rect x="-8" y="-140" width="26" height="18" rx="3" fill="#fff" opacity=".9"/>`:''}
+<path d="M-6-224h22v14q-10 9-22 0Z" fill="${o.skin}"/></g>
+<g class="hd2"><circle cx="-51" cy="5" r="11" fill="${o.skin}" stroke="${k}" stroke-width="3"/><path d="M-52-6C-52-40-30-55 3-55S55-38 55-4C56 34 34 53 6 53S-52 34-52-6Z" fill="${o.skin}" stroke="${k}" stroke-width="3.5"/>
+<g class="ck" fill="#ee7f63"><ellipse cx="-20" cy="18" rx="9" ry="6"/><ellipse cx="41" cy="18" rx="8" ry="6"/></g>
+<path d="M17 8q5 4 0 7" fill="none" stroke="${k}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+<g class="eo" fill="${k}"><ellipse class="e1"/><ellipse class="e2"/><circle class="g1" r="1.8" fill="#fff"/><circle class="g2" r="1.8" fill="#fff"/></g>
+<g class="es" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round"><path d="M-18 3q8-11 17 0M21 3q8-11 16 0"/></g>
+<path class="mo" stroke="${k}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${h[1]}" fill="${o.hc}" stroke="${k}" stroke-width="3.5" stroke-linejoin="round"/>
+${o.hair==='cap'?`<path d="M-54-30C-54-64-26-76 4-76S56-62 54-30Z" fill="${o.apron}" stroke="${k}" stroke-width="3.5"/><path d="M8-32H70Q82-31 76-24Q50-26 8-26Z" fill="${o.apron}" stroke="${k}" stroke-width="3.5" stroke-linejoin="round"/>`:''}
+<path class="br" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round"/>
+${o.glass?`<g fill="#fff" fill-opacity=".18" stroke="${k}" stroke-width="3"><circle cx="-9" cy="0" r="15"/><circle cx="29" cy="0" r="14"/><path d="M6-1h9M-24-2l-24-3" fill="none"/></g>`:''}
+<path class="sw" d="M-38-34q-9 14 0 17q9-3 0-17Z" fill="#5fb4e8" stroke="${k}" stroke-width="2.4"/></g>
+<g class="af"><path class="ao"/><path class="ai" stroke="${o.top}"/><g class="pr" stroke="${k}" stroke-width="3" stroke-linejoin="round"></g><circle class="ah" r="12.5" fill="${o.skin}"/></g>
+<g class="qm" stroke="${k}" stroke-linecap="round"><circle cx="-58" cy="-338" r="18" fill="${C.yel}" stroke-width="3"/><path d="M-64-343q0-7 6-7t6 6q0 4-3.500 5.500t-2.500 4M-58-328v.5" fill="none" stroke-width="4.5"/></g></g>`}
+  arr(p){return Object.fromEntries(p.map((v,i)=>['p'+i,v]))}
+  mount(g){this.g=g;g.innerHTML=this.html;const q=s=>g.querySelector(s);this.r={hd:q('.hd'),hd2:q('.hd2'),ub0:q('.ub0'),ub:q('.ub'),ck:q('.ck'),eo:q('.eo'),es:q('.es'),e1:q('.e1'),e2:q('.e2'),g1:q('.g1'),g2:q('.g2'),mo:q('.mo'),br:q('.br'),sw:q('.sw'),qm:q('.qm'),pr:q('.pr'),
+    A:['.ab','.af'].map(s=>({o:q(s+' .ao'),i:q(s+' .ai'),h:q(s+' .ah'),g:q(s)}))};for(const a of this.r.A){for(const e of[a.o,a.i]){e.setAttribute('fill','none');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round')}a.o.setAttribute('stroke',C.ink);a.o.setAttribute('stroke-width',27);a.i.setAttribute('stroke-width',20);a.h.setAttribute('stroke',C.ink);a.h.setAttribute('stroke-width',3)}this.draw()}
+  mood(n,pose){this.moodName=n;const m=MOOD[n];Object.assign(this.tgt,M0,m);const h=this.prop==='box'||this.prop==='ball';this.pose(pose||(h&&/chin|heart|cross|guard/.test(m.pose)?'clasp':m.pose)||'down')}
+  pose(p){this.tgt.lean=p==='bow'?13:0;Object.assign(this.tgt,this.arr(POSE[p==='bow'?'clasp':p]||POSE.down))}
+  setProp(p){this.prop=p||'';if(this.r)this.r.pr.innerHTML=this.prop?PROP[this.prop]:''}
+  snap(){for(const k in this.tgt)if(typeof this.tgt[k]==='number')this.cur[k]=this.tgt[k];this.x=this.tx;this.draw()}
+  step(dt){this.t+=dt;const f=1-Math.exp(-dt*9);for(const k in this.tgt)if(typeof this.tgt[k]==='number')this.cur[k]+=(this.tgt[k]-this.cur[k])*f;
+    const d=this.tx-this.x;this.walk=Math.abs(d)>1.5;if(!this.drag)this.x+=Math.sign(d)*Math.min(Math.abs(d),dt*420);else this.x=this.tx;
+    this.blink-=dt;if(this.blink<-.13)this.blink=2+Math.random()*3.5;if(this.talkT>0)this.talkT-=dt;if(this.hop>0)this.hop=Math.max(0,this.hop-dt*2.6);this.draw()}
+  draw(){const c=this.cur,r=this.r,f=v=>v.toFixed(1);if(!r)return;const br=Math.sin(this.t*2.1)*1.4,wk=this.walk?Math.abs(Math.sin(this.t*13))*7:0,hop=Math.sin(this.hop*Math.PI)*18;
+    this.g.setAttribute('transform',`translate(${f(this.x)} ${f(-wk-hop)}) scale(${this.face} 1)`);
+    const lean=`rotate(${f(c.lean)} 0 -104)`,hd=`${lean} translate(${f(c.lean*.4)} ${f(-268+br+Math.max(0,c.tilt)*.45)}) rotate(${f(c.tilt)} 0 40)`;
+    r.hd.setAttribute('transform',hd);r.hd2.setAttribute('transform',hd);r.ub.setAttribute('transform',lean);r.ub0.setAttribute('transform',lean);
+    const A=[[-37,-186,c.p0,c.p1,c.p2,c.p3],[37,-186,c.p4,c.p5,c.p6,c.p7]];A.forEach((a,i)=>{const d=`M${f(a[0])} ${f(a[1])}Q${f(a[2])} ${f(a[3]+br)} ${f(a[4])} ${f(a[5]+br)}`,e=r.A[i];e.o.setAttribute('d',d);e.i.setAttribute('d',d);e.h.setAttribute('cx',f(a[4]));e.h.setAttribute('cy',f(a[5]+br));if(i){e.g.setAttribute('transform',lean);r.pr.setAttribute('transform',`translate(${f(a[4]+4)} ${f(a[5]+br-6)})`)}});
+    const bl=this.blink<0?.12:1,eo=c.eo*bl;r.eo.setAttribute('opacity',c.es>.5?0:1);r.es.setAttribute('opacity',c.es>.5?1:0);
+    [[r.e1,r.g1,-9],[r.e2,r.g2,29]].forEach(([e,g,x])=>{const X=x+c.lx,Y=c.ly;e.setAttribute('cx',f(X));e.setAttribute('cy',f(Y));e.setAttribute('rx',4.9);e.setAttribute('ry',f(Math.max(.8,7.4*eo)));g.setAttribute('cx',f(X+1.6));g.setAttribute('cy',f(Y-2.6*eo));g.setAttribute('opacity',eo>.4?1:0)});
+    const y=-20+c.by,a=c.a,as=c.asym*-7;r.br.setAttribute('d',`M-20 ${f(y-a*4+as)}Q-10 ${f(y-3+as)} -1 ${f(y+a*6+as)}M20 ${f(y+a*6)}Q28 ${f(y-3)} 38 ${f(y-a*4)}`);
+    const tk=this.talkT>0?.25+.55*Math.abs(Math.sin(this.t*11)*Math.sin(this.t*4.3)):0,mo=Math.max(c.mo*(this.talkT>0?.4:1),tk),mw=12*c.mw,mc=c.mc;
+    r.mo.setAttribute('d',`M${f(11-mw)} ${f(27-mc*3)}Q11 ${f(27+mc*8-mo*5)} ${f(11+mw)} ${f(27-mc*3)}`+(mo>.06?`Q11 ${f(27+mc*8+mo*30)} ${f(11-mw)} ${f(27-mc*3)}Z`:''));r.mo.setAttribute('fill',mo>.06?'#8c2f36':'none');
+    r.ck.setAttribute('opacity',f(c.ck*.5));r.sw.setAttribute('opacity',f(c.sweat));r.qm.setAttribute('opacity',this.qHide?0:f(c.q));if(this.face<0)r.qm.setAttribute('transform','translate(-116 0) scale(-1 1)')}
+}
+// 小さい絵のための、動かない顔
+function face(who,mood,o={}){const g=document.createElementNS('http://www.w3.org/2000/svg','g');const p=new Person(who,o.f||1);p.blink=2;p.mount(g);p.mood(mood,'down');p.tgt.q=0;p.t=0;p.snap();p.x=p.tx=0;p.draw();return `<svg class="face ${o.cls||''}" viewBox="${o.vb||'-76 -346 152 152'}" role="img" aria-label="${p.o.n}：${MOOD[mood].w}">${g.outerHTML}</svg>`}
+
+// ── 背景。ゆかの前が y=0、かべとのさかいが y=-72 ──
+const BG=(()=>{const L=C.line;
+const room=(wall,floor)=>`<rect x="-2000" y="-2000" width="4000" height="2000" fill="${wall}"/><rect x="-2000" y="-72" width="4000" height="1500" fill="${floor}"/><path d="M-2000-72H2000" stroke="${L}" stroke-width="5"/><path d="M-2000-88H2000" stroke="${L}" stroke-width="2" opacity=".6"/>`;
+const win=x=>`<g transform="translate(${x} -430)"><rect width="190" height="210" fill="#fff" stroke="${L}" stroke-width="4"/><rect x="12" y="12" width="78" height="186" fill="#cfe6fb"/><rect x="100" y="12" width="78" height="186" fill="#cfe6fb"/><path d="M12 150q40-34 78-12v60H12ZM100 128q40-20 78 14v56h-78Z" fill="#bfe0c4"/></g>`;
+const desk=x=>`<g transform="translate(${x} -40)" stroke="${L}" stroke-width="3.5"><path d="M10 0V52M116 0V52" stroke-width="7"/><rect x="0" y="-56" width="126" height="16" rx="4" fill="#ecd3a6"/><rect x="10" y="-40" width="106" height="24" fill="#f7ead0"/></g>`;
+const shelf=(x,w,rows,item)=>{let s=`<rect x="${x}" y="-460" width="${w}" height="390" fill="#f7ead0" stroke="${L}" stroke-width="4"/>`;for(let r=0;r<rows;r++){const y=-460+390/rows*(r+1);for(let i=0,p=x+10;p<x+w-24;i++){const[wd,h]=item(i,r);if(p+wd>x+w-8)break;s+=`<g transform="translate(${p} ${y})">${item(i,r)[2]}</g>`;p+=wd+(item(i,r)[3]||0)}s+=`<path d="M${x} ${y}h${w}" stroke="${L}" stroke-width="7"/>`}return s};
+const cols=['#f2b8a0','#a9cdf0','#f6dc8c','#b7dcbb','#d3c3ec','#f0c9da'];
+const book=(i,r)=>{const w=15+(i*7+r*5)%11,h=64+(i*13+r*9)%24;return[w,h,`<rect x="0" y="${-h}" width="${w}" height="${h}" fill="${cols[(i*5+r*2)%6]}" stroke="${L}" stroke-width="2"/>`,(i+r)%9===8?16:0]};
+const goods=(i,r)=>{const k=(r+(i>>2))%3,c=cols[(r*2+(i>>2))%6];return k===0?[36,60,`<rect x="0" y="-60" width="32" height="60" rx="4" fill="${c}" stroke="${L}" stroke-width="2.5"/><rect x="5" y="-42" width="22" height="18" fill="#fff"/>`,4]:k===1?[34,56,`<path d="M4 0V-38q0-8 6-10v-10h10v10q6 2 6 10V0Z" fill="${c}" stroke="${L}" stroke-width="2.5"/>`,6]:[46,40,`<rect x="0" y="-40" width="44" height="40" rx="8" fill="${c}" stroke="${L}" stroke-width="2.5"/><circle cx="22" cy="-20" r="10" fill="#fff"/>`,4]};
+const sign=(x,y,n)=>`<g transform="translate(${x} ${y})"><path d="M-30-60V-18M30-60V-18" stroke="${L}" stroke-width="3"/><rect x="-52" y="-20" width="104" height="54" rx="10" fill="#fff" stroke="${L}" stroke-width="4"/><text y="20" text-anchor="middle" font-size="34" font-weight="700" fill="${C.ink}">${n}</text></g>`;
+const clock=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"><circle r="26" fill="#fff"/><path d="M0 0V-16M0 0l10 7"/></g>`;
+return{
+ class:()=>room('#e4ecfb','#f3e6cd')+win(-760)+win(-545)+win(560)+`<rect x="-300" y="-440" width="600" height="230" rx="6" fill="#3f7a68" stroke="#e0bf8c" stroke-width="12"/><rect x="-300" y="-212" width="600" height="12" fill="#e0bf8c"/>`+clock(0,-500)+[-820,-640,-420,-60,310,520,700].map(desk).join(''),
+ craft:()=>room('#e9f1ea','#ead9bd')+win(-700)+win(-480)+`<rect x="-230" y="-430" width="520" height="190" rx="8" fill="#f7ead0" stroke="${L}" stroke-width="4"/><g fill="none" stroke="${L}" stroke-width="7" stroke-linecap="round"><path d="M-180-400v110M-196-400h32v26h-32Z"/><path d="M-110-400l24 110 12 0 0-26Z"/><path d="M-20-400v50m-14 0h28v64h-28Z"/><path d="M70-400a22 22 0 1 0 .1 0M70-356v66"/><path d="M150-400l44 110M194-400l-44 110"/></g>`+win(360)+`<g stroke="${L}" stroke-width="4"><rect x="-520" y="-120" width="230" height="20" rx="5" fill="#dcb888"/><path d="M-500-100V-20M-310-100V-20" stroke-width="12"/><rect x="330" y="-120" width="250" height="20" rx="5" fill="#dcb888"/><path d="M350-100V-20M560-100V-20" stroke-width="12"/></g>`,
+ hall:()=>room('#edeffa','#dfe6d8')+[-900,-660,-420,420,660].map(win).join('')+`<g stroke="${L}" stroke-width="4"><rect x="-150" y="-440" width="300" height="190" rx="6" fill="#f3d9a8"/><rect x="-130" y="-420" width="80" height="100" fill="#fff"/><rect x="-36" y="-424" width="70" height="90" fill="#cfe6fb"/><rect x="50" y="-414" width="80" height="60" fill="#fff"/><rect x="50" y="-342" width="80" height="70" fill="#f6dc8c"/><rect x="-130" y="-308" width="80" height="44" fill="#d3c3ec"/></g>`,
+ lib:()=>room('#f1ecf8','#e9dcc6')+[-1060,-700,-340,20,380,740].map(x=>shelf(x,330,4,book)).join(''),
+ yard:()=>`<rect x="-2000" y="-2000" width="4000" height="2000" fill="#d2e9fb"/><g fill="#fff"><path d="M-560-520q10-44 58-40 22-40 66-22 40-6 44 34 34 2 34 28Z"/><path d="M260-590q10-40 52-36 24-34 60-16 40-4 40 30 28 4 28 22Z"/></g><g stroke="${L}" stroke-width="4"><rect x="-420" y="-380" width="840" height="220" fill="#fbf3e2"/><rect x="-440" y="-400" width="880" height="24" fill="#e0bf8c"/>${[-380,-270,-160,60,170,280].map(x=>`<rect x="${x}" y="-350" width="84" height="62" fill="#cfe6fb"/><rect x="${x}" y="-262" width="84" height="62" fill="#cfe6fb"/>`).join('')}<rect x="-46" y="-262" width="84" height="102" fill="#cfe6fb"/></g><path d="M-2000-160H2000V1400H-2000Z" fill="#c6e2b8"/><path d="M-2000-104Q0-126 2000-104V1400H-2000Z" fill="#ecdcb8"/><g fill="#8fc48d" stroke="${L}" stroke-width="3"><circle cx="-620" cy="-250" r="74"/><circle cx="640" cy="-256" r="80"/></g><path d="M-620-180v60M640-180v60" stroke="#b08a5a" stroke-width="18"/><path d="M-700-20Q0 30 700-20" fill="none" stroke="#fff" stroke-width="8"/>`,
+ shop:()=>room('#fdf1dc','#e6e9f2')+[-980,-600,-220,160,540].map((x,i)=>shelf(x,350,4,(a,r)=>goods(a+i*3,r))).join('')+sign(-420,-560,1)+sign(-40,-560,2)+sign(340,-560,3),
+ regi:()=>room('#fdf1dc','#e6e9f2')+[-900,-520,400,780].map((x,i)=>shelf(x,350,4,(a,r)=>goods(a+i*5,r))).join('')+`<rect x="-150" y="-470" width="520" height="150" rx="10" fill="#fff" stroke="${L}" stroke-width="4"/>${[0,1,2,3].map(i=>`<rect x="${-130+i*122}" y="-452" width="104" height="76" rx="6" fill="${cols[i]}"/><path d="M${-120+i*122}-354h84" stroke="${L}" stroke-width="7" stroke-linecap="round"/>`).join('')}`
+}})();
+// 人の前に出るもの（レジの台など）
+const FG={regi:`<g stroke="${C.ink}" stroke-width="3.5"><rect x="-58" y="-104" width="560" height="190" fill="#e0bf8c"/><rect x="-74" y="-118" width="600" height="20" rx="6" fill="#f7ead0"/><rect x="-22" y="-134" width="62" height="16" rx="4" fill="#fff"/><circle cx="4" cy="-134" r="8" fill="#e2b04a"/><circle cx="24" cy="-134" r="6" fill="#d9dee9"/></g>`};
+
+// ── ぶたい：2人の人物、ふきだし、声のとどく範囲を動かす ──
+const NS='http://www.w3.org/2000/svg';
+const D={near:125,mid:225,far:470};
+const REDUCE=(()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}})();
+const ease=t=>t<.5?2*t*t:1-(2-2*t)**2/2;
+let curStage=null;
+class Stage{
+  constructor(el,o){curStage?.kill();curStage=this;this.el=el;this.o=o;this.dead=false;this.vol=0;this.reach=0;this.reachT=0;this.fx=[];this.bubs={};this.full=!!o.full;
+    el.innerHTML=`<svg class="world" role="img" aria-label="${esc(o.label||'2人が向かい合っている絵')}"><g class="bg">${BG[o.bg]()}</g><g class="rch"></g><g class="p2"></g><g class="p1"></g><g class="fg">${FG[o.bg]||''}</g><g class="fxg"></g></svg><div class="tags"></div><div class="bubs"></div>`;
+    this.svg=el.querySelector('svg');this.rch=el.querySelector('.rch');this.fxg=el.querySelector('.fxg');this.bl=el.querySelector('.bubs');this.tags=el.querySelector('.tags');
+    const d=typeof o.dist==='number'?o.dist:D[o.dist||'mid'];
+    this.you=new Person(o.me||'you',1);this.ot=new Person(o.who,-1);if(o.away)this.ot.face=1;
+    this.you.x=this.you.tx=-d/2;this.ot.x=this.ot.tx=d/2;this.you.mount(el.querySelector('.p1'));this.ot.mount(el.querySelector('.p2'));
+    this.you.mood(o.my||'normal',o.pose);this.ot.mood(o.mood||'normal',o.opose);if(o.prop)this.you.setProp(o.prop);if(o.oprop)this.ot.setProp(o.oprop);this.you.snap();this.ot.snap();
+    this.tagEl=['you','ot'].map(k=>{const t=document.createElement('span');t.className='tag '+k;t.innerHTML=R(this[k].o.n);this.tags.append(t);return t});
+    this.cam=null;this.ro=new ResizeObserver(()=>{this.cam=null;this.frame(0);this.lay()});this.ro.observe(el);
+    this.last=performance.now();const loop=n=>{if(this.dead)return;if(!el.isConnected){this.kill();return}const dt=Math.min((n-this.last)/1000,1/30);this.last=n;this.frame(dt);requestAnimationFrame(loop)};this.frame(0);requestAnimationFrame(loop)}
+  kill(){if(this.dead)return;this.dead=true;this.ro.disconnect();for(const f of this.waits||[])f()}
+  dist(k){const d=typeof k==='number'?k:D[k];this.you.tx=-d/2;this.ot.tx=d/2;this.lay()}
+  target(){const w=this.el.clientWidth||600,h=this.el.clientHeight||400,d=this.camD||(this.ot.tx-this.you.tx);const wide=w/h>1.95;const bot=this.full?26:-58,ht=328+bot;
+    let head=this.o.tight?h*.1:wide?38:Math.max(84,Math.min(210,h*.36));let s=Math.min((h-head)/ht,w/(d+(this.full?200:180)));return{s,cx:0,bot,w,h,wide}}
+  frame(dt){const t=this.target();if(!this.cam)this.cam={s:t.s,bot:t.bot};else{const f=1-Math.exp(-dt*6);this.cam.s+=(t.s-this.cam.s)*f;this.cam.bot+=(t.bot-this.cam.bot)*f}
+    const c=this.cam,vw=t.w/c.s,vh=t.h/c.s;this.svg.setAttribute('viewBox',`${(-vw/2).toFixed(2)} ${(c.bot-vh).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+    this.you.step(dt);this.ot.step(dt);
+    this.tagEl.forEach((e,i)=>{const p=i?this.ot:this.you;e.style.left=(t.w/2+p.x*c.s)+'px'});
+    this.reachT+=dt;if(this.reach>0)this.drawReach();
+    for(const f of this.fx)f.step(dt);this.fx=this.fx.filter(f=>!f.done);
+    if(Math.abs(this.you.x-this.you.tx)>1||Math.abs(c.s-t.s)>.004)this.lay()}
+  // 声のとどく範囲（半径）。0で消す
+  setReach(r){this.reach=r;if(!r)this.rch.innerHTML=''}
+  drawReach(){const x=this.you.x+44,y=-248,R0=this.reach,a=.62,arc=r=>`M${(x+Math.cos(a)*r).toFixed(1)} ${(y-Math.sin(a)*r).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(x+Math.cos(a)*r).toFixed(1)} ${(y+Math.sin(a)*r).toFixed(1)}`;
+    let s=`<path d="${arc(R0)}L${x} ${y}Z" fill="${C.you}" opacity=".13"/><path d="${arc(R0)}" fill="none" stroke="${C.you}" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>`;
+    for(let i=0;i<3;i++){const k=((REDUCE?.3:this.reachT*.55)+i/3)%1,r=20+k*(R0-20);s+=`<path d="${arc(r)}" fill="none" stroke="${C.you}" stroke-width="${(7-4*k).toFixed(1)}" stroke-linecap="round" opacity="${(.75*(1-k)+.1).toFixed(2)}"/>`}
+    this.rch.innerHTML=s}
+  wait(ms){return new Promise((ok,no)=>{const t=setTimeout(()=>this.dead?0:ok(),REDUCE?Math.min(ms,400):ms)})}
+  clear(side){for(const k of side?[side]:['you','ot']){this[k].qHide=false;this.bubs[k]?.remove();delete this.bubs[k]}}
+  // kind: soft / hard / small / note / quiet / think
+  say(side,text,kind='soft',o={}){this.clear(side);const p=this[side],e=document.createElement('div');e.className=`bub ${side} ${kind}`;e.innerHTML=`<svg class="bs" aria-hidden="true"></svg><small>${R(p.o.n+(kind==='think'?'の心の中':kind==='note'?'（動き）':''))}</small>${S(text)}`;this.bl.append(e);this.bubs[side]=e;this.lay();if(!['note','quiet','think'].includes(kind)&&!o.mute)p.talkT=Math.min(2.4,.4+text.length*.07);if(kind==='hard')p.hop=REDUCE?0:.9;return e}
+  lay(){const t=this.target(),mid=t.w/2,gap=6;
+    for(const k of ['you','ot']){const e=this.bubs[k];if(!e)continue;const p=this[k],px=mid+p.tx*t.s,side=k==='you'?px-72*t.s:t.w-(px+72*t.s),beside=t.wide&&side>=196,top=t.h-(325+t.bot)*t.s;
+      let mw=beside?Math.min(370,side-30):Math.min(400,t.w/2-gap-8);e.style.maxWidth=mw+'px';e.classList.toggle('beside',beside);p.qHide=!beside;
+      const w=e.offsetWidth,h=e.offsetHeight;let x,y,tx,ty;
+      if(beside){x=k==='you'?px-72*t.s-w-8:px+72*t.s+8;const my=t.h-(262+t.bot)*t.s;y=Math.max(8,Math.min(my-h*.6,t.h-h-46));tx=k==='you'?w+15:-15;ty=Math.min(h-26,Math.max(26,my-y))}
+      else{x=k==='you'?Math.min(px-w*.6,mid-gap-w):Math.max(px-w*.4,mid+gap);x=Math.max(8,Math.min(x,t.w-w-8));y=Math.max(6,top-h-16);tx=Math.max(34,Math.min(w-34,px-x));ty=h+17;if(y+h>top-4)ty=h+13}
+      e.style.left=x+'px';e.style.top=y+'px';this.shape(e,w,h,tx,ty,beside,k)}}
+  shape(e,w,h,tx,ty,beside,k){const s=e.querySelector('.bs'),col=k==='you'?C.you:C.ot,kind=e.classList;s.setAttribute('viewBox',`-20 -20 ${w+40} ${h+40}`);s.style.width=w+40+'px';s.style.height=h+40+'px';
+    if(kind.contains('hard')){let d='',n=0;const P=[],st=26;for(let x=0;x<w;x+=st)P.push([x,0,0,-1]);for(let y=0;y<h;y+=st)P.push([w,y,1,0]);for(let x=w;x>0;x-=st)P.push([x,h,0,1]);for(let y=h;y>0;y-=st)P.push([0,y,-1,0]);
+        P.forEach(([x,y,nx,ny],i)=>{const o=i%2?9:-1;d+=(i?'L':'M')+(x+nx*o).toFixed(1)+' '+(y+ny*o).toFixed(1)});const t=beside?(k==='you'?`M${w-4} ${ty-12}L${tx} ${ty}L${w-4} ${ty+10}`:`M4 ${ty-12}L${tx} ${ty}L4 ${ty+10}`):`M${tx-14} ${h-3}L${tx} ${ty}L${tx+10} ${h-3}`;
+        s.innerHTML=`<path d="${d}Z" fill="#fff" stroke="${col}" stroke-width="4" stroke-linejoin="round"/><path d="${t}" fill="#fff" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>`;return}
+    const sm=kind.contains('small'),th=kind.contains('think'),nt=kind.contains('note')||kind.contains('quiet');
+    const t=nt?'':th?'':beside?(k==='you'?`M${w-3} ${ty-13}L${tx} ${ty}L${w-3} ${ty+9}`:`M3 ${ty-13}L${tx} ${ty}L3 ${ty+9}`):`M${tx-13} ${h-3}L${tx} ${ty}L${tx+9} ${h-3}`;
+    s.innerHTML=`<rect x="0" y="0" width="${w}" height="${h}" rx="${nt?8:Math.min(24,h/2)}" fill="${nt?'#fff8dc':'#fff'}" stroke="${col}" stroke-width="${sm?2.5:4}" ${sm||th?'stroke-dasharray="7 7"':''}/>`+(t?`<path d="${t}" fill="#fff" stroke="${col}" stroke-width="${sm?2.5:4}" stroke-linejoin="round" stroke-linecap="round"/><path d="${t}Z" fill="#fff"/>`:'')+(th?(beside?`<circle cx="${k==='you'?w+12:-12}" cy="${ty}" r="6" fill="#fff" stroke="${col}" stroke-width="3"/>`:`<circle cx="${tx}" cy="${h+10}" r="6" fill="#fff" stroke="${col}" stroke-width="3"/>`):'')}
+  // ことばの玉が相手へ飛ぶ。reach<1 だと、とちゅうで落ちる
+  fly(kind='soft',reach=1,from='you'){const a=this[from],b=from==='you'?this.ot:this.you,dir=from==='you'?1:-1,col=from==='you'?C.you:C.ot,g=document.createElementNS(NS,'g');
+    const burst=Array.from({length:18},(_,i)=>{const r=i%2?14:27,q=i/18*6.283;return(i?'L':'M')+(Math.cos(q)*r).toFixed(1)+' '+(Math.sin(q)*r*.85).toFixed(1)}).join('')+'Z';
+    g.innerHTML=kind==='hard'?`<path d="${burst}" fill="${col}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>`:kind==='note'?`<rect x="-17" y="-21" width="34" height="42" rx="4" fill="${C.yel}" stroke="${C.ink}" stroke-width="3"/><path d="M-9-9H9M-9 1H9M-9 11H2" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`:kind==='quiet'?`<g fill="${col}"><circle cx="-14" r="5"/><circle r="5"/><circle cx="14" r="5"/></g>`:`<g transform="scale(${kind==='small'?.55:1})"><path d="M-7 14L${-14*dir} 25L6 15Z" fill="${col}" stroke="${C.ink}" stroke-width="3"/><rect x="-24" y="-17" width="48" height="33" rx="15" fill="${col}" stroke="${C.ink}" stroke-width="3"/><path d="M-11-4H11M-11 5H4" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`;
+    this.fxg.append(g);const x0=a.x+58*dir,y0=-244,x1=b.x-40*dir,y1=-250,T=REDUCE?.05:kind==='hard'?.42:kind==='quiet'?1.1:.75;let t=0;
+    return new Promise(ok=>{this.fx.push({step:dt=>{t+=dt;const k=Math.min(1,t/T),e=kind==='hard'?k:ease(k);let x,y;if(reach>=1){x=x0+(x1-x0)*e;y=y0+(y1-y0)*e-Math.sin(e*Math.PI)*(kind==='hard'?6:46)}else{x=x0+(x1-x0)*reach*e;y=y0+(e*e)*(y0*-1-20)}
+        g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${kind==='hard'?(t*500)%360:reach<1?e*70*dir:0})`);if(kind==='quiet')g.setAttribute('opacity',Math.sin(k*Math.PI).toFixed(2));
+        if(k>=1&&!this._x){}if(k>=1){const me=this.fx.find(f=>f.g===g);me.done=true;if(reach<1)setTimeout(()=>g.remove(),700);else g.remove();if(kind==='hard'&&!REDUCE)b.hop=.5;ok()}},g})})}
+}
+
+// ── 効果音と読み上げ ──
+const store={get(k,d){try{const v=localStorage.getItem('kaiwa_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kaiwa_'+k,JSON.stringify(v))}catch(e){}}};
+let soundOn=store.get('sound',true);
+let ac=null;
+function audio(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;ac=new A()}if(ac.state!=='running')ac.resume()}catch(e){}return ac}
+const SFX={
+  tone(f,t,d,v=.07,type='sine'){if(!soundOn||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}},
+  tap(){this.tone(620,0,.09,.04)},good(){this.tone(523,0,.28);this.tone(659,.1,.28);this.tone(784,.2,.45)},think(){this.tone(392,0,.35,.05);this.tone(440,.16,.4,.05)},
+  fluff(){if(!soundOn||!ac)return;try{const n=ac.sampleRate*.9|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(i/n*Math.PI)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;f.Q.value=.7;g.gain.value=.05;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
+};
+// 読み上げ：ぴよよみあげ（sorafjah.github.io/tts/）の声。用意ができるまで・使えないときは端末の声
+const Voice={w:null,state:'none',id:0,wait:new Map(),node:null,ja:null,run:0,playing:false,
+  init(){const pick=()=>{try{const v=speechSynthesis.getVoices();this.ja=v.find(x=>x.lang==='ja-JP'&&x.localService)||v.find(x=>/^ja/.test(x.lang))||null}catch(e){}};pick();try{speechSynthesis.addEventListener('voiceschanged',pick)}catch(e){}},
+  load(){if(this.state!=='none')return;this.state='loading';
+    try{const base=new URL('/tts/',location.href);if(!/^http/.test(base.protocol))throw 0;
+      const w=this.w=new Worker(new URL('assets/tts.worker.js',base),{type:'module'});
+      w.onmessage=({data:m})=>{if(m.type==='ready')this.state='ready';else if(m.type==='init-error'){this.state='error';this.fail()}else if(m.type==='audio'){this.wait.get(m.id)?.(m);this.wait.delete(m.id)}else if(m.type==='speak-error'){this.wait.get(m.id)?.(null);this.wait.delete(m.id)}};
+      w.onerror=()=>{this.state='error';this.fail()};
+      w.postMessage({type:'init',model:{url:new URL('models/chibi-tts-oneesan-int4.gguf',base).href,sha256:'b7e62f7cca89b875d5cdd4d6bb6bb857cc5bbb11abed5bf267f8f3b594f136f2'}});
+    }catch(e){this.state='error'}},
+  fail(){for(const f of this.wait.values())f(null);this.wait.clear()},
+  make(text){return new Promise(r=>{const id=++this.id;this.wait.set(id,r);try{this.w.postMessage({type:'speak',id,text,voice:'oneesan',speed:1})}catch(e){this.wait.delete(id);r(null)}})},
+  dev(text,vol=1){return new Promise(r=>{let done=0;const end=()=>{if(!done){done=1;clearTimeout(to);r()}};const to=setTimeout(end,2500+text.length*330);try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.volume=Math.max(.05,Math.min(1,vol));if(this.ja)u.voice=this.ja;u.onend=end;u.onerror=end;this._u=u;speechSynthesis.speak(u)}catch(e){end()}})},
+  play(m,vol=1){return new Promise(r=>{try{const b=ac.createBuffer(1,m.audio.length,m.sampleRate);b.copyToChannel(m.audio,0);const n=ac.createBufferSource();n.buffer=b;const g=ac.createGain();g.gain.value=vol;n.connect(g).connect(ac.destination);n.onended=()=>r();this.node=n;n.start()}catch(e){r()}})},
+  stop(){this.run++;this.playing=false;try{speechSynthesis.cancel()}catch(e){}if(this.node){try{this.node.onended=null;this.node.stop()}catch(e){}this.node=null}document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));},
+  // items:[{el,text,vol}]。タップの中で呼ぶこと（iPadの音の解錠のため、最初に無音を出す）
+  async read(items){this.stop();audio();try{const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}catch(e){}this.load();const me=++this.run;this.playing=true;
+    let next=null;const mk=i=>this.state==='ready'&&items[i]?this.make(items[i].text):null;
+    for(let i=0;i<items.length;i++){if(me!==this.run)return;const{el,text,vol=1}=items[i];document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));el?.classList.add('reading');
+      const cur=next||mk(i);next=null;const m=cur?await cur:null;if(me!==this.run)return;if(m){next=mk(i+1);await this.play(m,vol)}else await this.dev(text,vol)}
+    if(me===this.run)this.stop()}
+};
+Voice.init();
+
+// ── 場面と言い方。k:ふきだしの形 m:相手の気持ち r:返事 f:心の中 n:気づき ok:言い方の例としてしょうかいするもの ──
+const SC=[
+{k:'pen',g:'学校',name:'ペンを借りたい',type:'お願いする',bg:'class',who:'nemo',my:'worry',prop:'pen',
+ intro:'授業中、ペンのインクが切れたよ。となりの席のネモに、借りたいな。',ask:'ネモに、どう伝える？',
+ c:[{t:'ペン、貸して。',m:'normal',r:'え、いいけど……。どうしたの？',f:'急に言われて、少しおどろいたな。',n:'短くても、用件は伝わるよ。理由があると、相手は事情がわかるよ。'},
+ {t:'ごめん、インクが切れちゃった。1本貸してくれる？',my:'normal',m:'happy',r:'いいよ。はい、どうぞ。',f:'困っているんだね。力になれて、よかった。',n:'前置きの「ごめん」と理由があると、相手は手伝いやすいよ。',ok:1},
+ {t:'ペンないの？ 早く貸してよ。',k:'hard',my:'firm',m:'upset',r:'……そんなに急がせないで。',f:'せかされて、いやな気持ちだな。',n:'急ぐと、強い言い方になることもあるよね。「急いでいて、ごめん」を足すと、受け取り方が変わるよ。'},
+ {t:'インクの切れたペンを見せて、手を合わせる',k:'note',pose:'show',m:'happy',r:'あ、インクが切れたの？ これ使って。',f:'身ぶりで、困っているとわかったよ。',n:'声を出しにくいときは、身ぶりでも伝えられるよ。',ok:1}]},
+{k:'invite',g:'学校',name:'さそいを断りたい',type:'断る',bg:'hall',who:'ruto',mood:'happy',first:'今日、いっしょに遊ぼうよ！',
+ intro:'放課後、ルトがさそってくれたよ。でも、今日は家でゆっくりしたいな。',ask:'ルトに、どう返事する？',
+ c:[{t:'無理。',k:'hard',my:'firm',m:'sad',r:'そっか……。',f:'きらわれたのかな。',n:'短い断り方だと、理由がわからなくて、相手が不安になることもあるよ。'},
+ {t:'ありがとう。でも、今日は家で休みたいんだ。また今度でもいい？',my:'relief',m:'happy',r:'もちろん！ また、さそうね。',f:'今日は休みたいんだね。次が楽しみだな。',n:'お礼、理由、代わりの案。3つがあると、「いやなわけではない」と伝わるよ。',ok:1},
+ {t:'うーん……、行けたら行く。',k:'small',my:'shy',m:'puzzled',r:'えっと、来るってこと？',f:'来るのか、来ないのか、わからないな。',n:'はっきり言わないのは、やさしさかもしれないね。でも、相手は予定を決めにくいよ。'},
+ {t:'ごめん、今日はやめておくね。',m:'relief',r:'わかった。じゃあ、またね。',f:'はっきり言ってくれて、わかりやすいな。',n:'理由は、言いたくなければ、言わなくてもいいよ。',ok:1}]},
+{k:'book',g:'学校',name:'本を折ってしまった',type:'あやまる',bg:'class',who:'pino',my:'worry',prop:'book',
+ intro:'ピノに借りた本のページを、折ってしまったよ。今から、本を返すところだよ。',ask:'ピノに、どう伝える？',
+ c:[{t:'ごめん、ページを折ってしまったんだ。',pose:'bow',my:'sad',m:'relief',m1:'worry',r:'そうなんだ……。正直に言ってくれて、ありがとう。',f:'残念だけど、話してくれてよかった。',n:'何をしたかを言ってあやまると、伝わりやすいよ。相手がすぐに笑顔にならなくても、だいじょうぶ。',ok:1},
+ {t:'はい、本、返すね。',k:'small',my:'shy',m:'sad',r:'あれ、ページが折れてる……。',f:'先に言ってほしかったな。',n:'言いだしにくいことって、あるよね。「さっき言えなかったんだけど」と、あとから伝えてもいいよ。'},
+ {t:'かばんがせまかったから、しかたないよ。',my:'firm',m:'upset',r:'でも、折れたのは悲しいな。',f:'わたしの気持ちも、わかってほしいな。',n:'わけを話す前に「ごめん」があると、相手は話を聞きやすいよ。'},
+ {t:'ごめん、折ってしまった。どうしたらいいかな？',my:'worry',pose:'pray',m:'relief',m1:'worry',r:'読めるから、だいじょうぶ。聞いてくれて、ありがとう。',f:'これからのことを、いっしょに考えてくれるんだね。',n:'これからどうするかを、相手に聞く方法もあるよ。お金のことは、家の人にも相談できるよ。',ok:1}]},
+{k:'help',g:'学校',name:'やり方がわからない',type:'助けを求める',bg:'craft',who:'kunugi',my:'worry',
+ intro:'ものづくりの授業中だよ。次に何をするのか、わからなくなったよ。',ask:'クヌギ先生に、どう伝える？',
+ c:[{t:'だまって、待つ',k:'quiet',my:'worry',m:'normal',r:'……。（ほかの人を見ている）',f:'静かに、作業を進めているようだな。',n:'困っていることは、見ただけでは気づかれないこともあるよ。'},
+ {t:'先生、3番のやり方がわかりません。教えてください。',my:'normal',pose:'raise',m:'happy',r:'3番だね。いっしょにやってみよう。',f:'どこで困っているのか、よくわかるな。',n:'どこがわからないかを言うと、相手は助けやすいよ。',ok:1},
+ {t:'もう、できない！',k:'hard',my:'sad',m:'worry',r:'どうした？ どこで困っているのかな。',f:'つらそうだな。くわしく聞いてみよう。',n:'つらいと、声が大きくなることもあるよね。「ここが、わからない」と、指でさすのもいい方法だよ。'},
+ {t:'手をあげて、「ヘルプカード」を見せる',k:'note',my:'normal',pose:'show',prop:'card',m:'happy',r:'すぐ行くよ。どこを見ようか。',f:'合図で、すぐに気づけたよ。',n:'言葉で言いにくいときは、カードや合図でも、助けを求められるよ。',ok:1}]},
+{k:'again',g:'学校',name:'話が聞き取れなかった',type:'聞き返す',bg:'hall',who:'kunugi',my:'puzzled',first:'明日の持ち物は、……と、はさみです。',
+ intro:'先生が、明日の持ち物を話してくれたよ。でも、とちゅうが聞き取れなかったな。',ask:'先生に、どう聞き返す？',
+ c:[{t:'え？',k:'small',my:'puzzled',m:'puzzled',r:'ん？ どうしたかな。',f:'聞こえなかったのかな。どこからだろう。',n:'「え？」だけだと、何を聞きたいのかが、伝わりにくいことがあるよ。'},
+ {t:'すみません、もう一度お願いします。',my:'normal',m:'happy',r:'いいよ。のりと、はさみだよ。',f:'ちゃんと聞こうとしているな。',n:'聞き返すのは、悪いことではないよ。正しく知るための、大切な会話だよ。',ok:1},
+ {t:'「はさみ」は聞こえました。その前は、何ですか。',my:'normal',m:'happy',r:'その前は、「のり」だよ。',f:'どこが聞こえなかったか、すぐわかるな。',n:'聞こえたところを伝えると、相手は、足りないところだけ言えるよ。',ok:1},
+ {t:'はい、わかりました。',k:'small',my:'shy',m:'normal',r:'よし。じゃあ、また明日。',f:'伝わったようだな。',n:'聞き返しにくいときも、あるよね。あとで友だちに聞く方法もあるよ。'}]},
+{k:'stop',g:'学校',name:'やめてほしい',type:'いやだと伝える',bg:'class',who:'ruto',my:'sad',mood:'happy',oprop:'pen',
+ intro:'ルトが、あなたのペンを勝手に使っているよ。いやな気持ちだな。',ask:'ルトに、どう伝える？',
+ c:[{t:'もう、やめてよー。（笑いながら）',my:'happy',m:'happy',r:'あはは、いいじゃん。',f:'笑っているから、楽しいのかな。',n:'笑顔で言うと、いやな気持ちが伝わりにくいことがあるよ。表情も、大切な伝え方だよ。'},
+ {t:'やめて。勝手に使われると、わたしは、いやだよ。',my:'firm',m:'worry',r:'あ、ごめん。いやだったんだね。',f:'いやだったのか。気づかなかったな。',n:'「わたしは、いやだ」と自分の気持ちを言うと、伝わりやすいよ。',ok:1},
+ {t:'いいかげんにしてよ！',k:'hard',my:'upset',m:'surprise',r:'わっ。……えっ、何のこと？',f:'おこっているのはわかるけど、何がいやだったのかな。',n:'おこりたくなるのは、自然なことだよ。何がいやだったかを言うと、理由も伝わるよ。'},
+ {t:'使うときは、先に聞いてくれる？',my:'firm',m:'relief',r:'わかった。次からは、先に聞くね。',f:'どうすればいいか、わかったよ。',n:'してほしいことを言うと、相手は、次にどうするかがわかるよ。',ok:1}],
+ end:'伝えても続くときは、あなたのせいではないよ。先生や家の人に話してね。'},
+{k:'cheer',g:'学校',name:'落ちこんだ友だちに',type:'はげます',bg:'hall',who:'pino',mood:'sad',first:'発表、まちがえちゃった……。',
+ intro:'発表のあと、ピノが落ちこんでいるよ。声をかけたいな。',ask:'ピノに、どう接する？',
+ c:[{t:'気にしすぎだよ。',m:'sad',r:'……うん。でも……。',f:'気にしていることを、言いにくくなったな。',n:'はげますつもりでも、つらくなる人もいるよ。先に気持ちを受け止める言葉があると、安心しやすいよ。'},
+ {t:'そっか。くやしかったね。',my:'sad',m:'relief',r:'うん……。聞いてくれて、ありがとう。',f:'わかってもらえた気がするな。',n:'相手の気持ちを言葉にして返すと、「聞いてもらえた」と感じやすいよ。',ok:1},
+ {t:'2つ目の説明、わかりやすかったよ。',my:'relief',m:'happy',r:'ほんとう？ うれしいな。',f:'ちゃんと、聞いていてくれたんだ。',n:'よかったところを、くわしく伝えるのも、いい方法だよ。',ok:1},
+ {t:'だまって、となりにいる',k:'quiet',my:'relief',dist:'near',m:'relief',r:'……ありがとう。',f:'ひとりではないと、感じるな。',n:'言葉がなくても、伝わることがあるよ。ひとりになりたい人もいるから、様子を見てね。',ok:1}]},
+{k:'join',g:'学校',name:'校庭でよびかける',type:'声の大きさと距離',bg:'yard',who:'ruto',oprop:'ball',full:1,steps:1,noise:1,line:'ルト、いっしょに入れて！',
+ intro:'昼休み、ルトがボールで遊んでいるよ。いっしょに遊びたいな。校庭は、いろいろな音がするよ。',
+ tx:{un:['normal','……。（ボールで遊んでいる）','（声に気づいていないよ）','校庭は音が多いから、声がとどきにくいね。近づくか、声を大きくすると、とどくよ。'],
+ good:['happy','いいよ！ おいでよ！','いっしょに遊びたいんだね。','ふつうの声でも、この距離なら、とどいたね。'],
+ far:['happy','いいよ！ おいでよ！','遠くからでも、よく聞こえたよ。','遠くの人には、大きい声がとどくね。声の大きさは、場所と距離で変えるといいよ。'],
+ loud:['surprise','わっ、びっくりした！ ……いいよ、入って。','すぐ近くで、大きな声がしたよ。','近いときは、声を少し小さくすると、聞きやすいよ。'],
+ mid:['happy','おっ、元気だね。いいよ！','よく聞こえたよ。','校庭のように音が多い所では、大きい声も聞きやすいね。'],
+ near:['happy','あ、いいよ。やろう。','すぐそばまで来て、話してくれたね。','近づけば、大きい声でなくてもとどくよ。腕1本分くらいあけると、話しやすい人が多いよ。']}},
+{k:'lib',g:'学校',name:'図書室でたずねる',type:'声の大きさと距離',bg:'lib',who:'shiori',full:1,steps:1,noise:0,line:'すみません、星の本はどこですか。',
+ intro:'図書室で、星の本をさがしているよ。まわりには、静かに本を読んでいる人もいるよ。',
+ tx:{un:['normal','……。（気づいていない）','（声が聞こえていないよ）','小さい声は、遠くの人にはとどきにくいね。近づくと、小さい声でもとどくよ。'],
+ good:['happy','星の本は、あちらの棚ですよ。','よく聞こえたし、静かに話してくれたね。','静かな場所では、近づいて小さい声で話すと、まわりの人も本を読みやすいね。'],
+ far:['worry','はい。こちらに来てもらえますか。','まわりの人にも、聞こえてしまうな。','遠くから話すと、声が大きくなりやすいね。静かな場所では、近づく方法もあるよ。'],
+ loud:['surprise','わっ。（小さい声で）星の本は、あちらですよ。','静かな所で大きな声がして、びっくりしたよ。','用件は伝わったよ。静かな場所では、声を小さくすると、まわりの人も落ち着けるよ。'],
+ mid:['relief','星の本ですね。あちらの棚ですよ。','聞きやすい声だね。','ふつうの声で、伝わったね。もう少し小さくても、聞こえる距離だよ。'],
+ near:['relief','あ、はい。あちらの棚ですよ。','少し近いけれど、小さい声でよく聞こえたよ。','近いと、小さい声でもとどくね。腕1本分くらいあけると、話しやすい人が多いよ。']}},
+{k:'where',g:'店',name:'品物が見つからない',type:'たずねる',bg:'shop',who:'ten',oprop:'box',my:'puzzled',
+ intro:'店で、工作に使う「のり」をさがしているよ。でも、見つからないな。',ask:'店員さんに、どうたずねる？',
+ c:[{t:'のりは？',my:'normal',m:'puzzled',r:'のり……。食べる「のり」ですか。',f:'食べるほうかな。紙をはるほうかな。',n:'言葉が短いと、ちがう意味に受け取られることがあるよ。'},
+ {t:'すみません。紙をはる「のり」は、どこにありますか。',my:'normal',m:'happy',r:'はい、3番の棚です。ご案内します。',f:'さがしている物が、すぐわかったよ。',n:'「すみません」と声をかけて、くわしく言うと、伝わりやすいよ。',ok:1},
+ {t:'写真を見せて、「これは、ありますか」と言う',k:'note',say:'これは、ありますか。',my:'normal',pose:'show',prop:'photo',m:'happy',r:'これですね。こちらへどうぞ。',f:'写真があると、まちがえずに案内できるな。',n:'写真やメモを見せるのも、わかりやすい伝え方だよ。',ok:1},
+ {t:'店員さんの近くで、待っている',k:'quiet',my:'shy',dist:'near',m:'puzzled',r:'あの……、何か、おさがしですか。',f:'お客さんかな。声をかけてみよう。',n:'気づいてもらえることもあるよ。「すみません」のひとことで、早く気づいてもらえるよ。'}]},
+{k:'change',g:'店',name:'おつりが足りない',type:'まちがいを伝える',bg:'regi',who:'regi',my:'puzzled',
+ intro:'380円の品物を買って、500円を出したよ。おつりは120円のはずなのに、100円しかないよ。',ask:'店員さんに、どう伝える？',
+ c:[{t:'あの……、やっぱり、いいです。',k:'small',my:'shy',m:'puzzled',r:'はい。……ありがとうございました。',f:'どうしたのかな。気になるな。',n:'言いにくいときも、あるよね。レシートを見せるだけでも、伝えられるよ。'},
+ {t:'すみません。おつりが、20円足りないようです。',my:'normal',m:'relief',m1:'surprise',r:'失礼しました。……はい、20円です。',f:'ていねいに教えてくれて、助かったな。',n:'「足りないようです」と言うと、相手をせめずに伝えられるよ。',ok:1},
+ {t:'おつり、まちがってるんだけど！',k:'hard',my:'upset',m:'worry',r:'も、申しわけありません……。',f:'まちがいはわかったけれど、あせってしまうな。',n:'用件は伝わっているよ。落ち着いた声だと、相手も落ち着いて、たしかめられるよ。'},
+ {t:'レシートとおつりを見せて、「合っていますか」と聞く',k:'note',say:'これで、合っていますか。',my:'normal',pose:'show',prop:'receipt',m:'relief',r:'あ、20円足りませんね。すぐに、おわたしします。',f:'見せてもらって、すぐわかったよ。',n:'質問の形で伝える方法もあるよ。',ok:1}]},
+{k:'pass',g:'店',name:'通路を通りたい',type:'声をかける',bg:'shop',who:'kyaku',away:1,volStep:1,
+ intro:'せまい通路に、ほかのお客さんが立っているよ。後ろにいるあなたには、気づいていないみたい。',ask:'どう伝える？',
+ c:[{t:'すみません、通ります。',my:'normal',m:'relief',r:'あ、すみません。どうぞ。',f:'通りたいんですね。気づかなかったな。',n:'「すみません」は、声をかける合図にもなるよ。',ok:1},
+ {t:'じゃま。',k:'hard',my:'upset',m:'sad',r:'……すみませんね。',f:'急に言われて、悲しいな。',n:'短い言葉は、強く聞こえることがあるよ。「すみません」に変えると、受け取り方が変わるよ。'},
+ {t:'すみません。通ってもいいですか。',my:'relief',m:'happy',r:'ええ、どうぞ。',f:'ていねいに聞いてくれて、うれしいな。',n:'質問の形にすると、やわらかく聞こえるよ。',ok:1},
+ {t:'何も言わずに、横を通る',k:'quiet',my:'firm',dist:'near',m:'surprise',r:'わっ。',f:'ぶつかりそうで、びっくりしたな。',n:'声をかけると、相手は先によけられるよ。別の通路を通るのも、1つの方法だよ。'}],
+ un:{m:'normal',r:'……。（気づいていない）',f:'（声に気づいていないよ）',n:'後ろからの小さい声は、気づきにくいことがあるよ。横に回って話すのも、いい方法だよ。'},
+ lo:{m:'surprise',r:'わっ。……あ、どうぞ。',f:'後ろから大きな声がして、びっくりしたな。',n:'用件は伝わったよ。もう少し小さい声でも、この距離なら、とどくよ。'}}
+];
+const VOL=[['小さい声','となりの人に、とどくくらい'],['ふつうの声','2人で話すときくらい'],['大きい声','遠くの人に、とどくくらい']];
+const DIS=[['near','近い','手がふれるくらい'],['mid','中くらい','腕を、のばしたくらい'],['far','遠い','大きく5歩くらい']];
+// 声と距離の場面の結果：d,v は 0〜2
+function gridKey(s,d,v){if(s.noise){if(v<d||(v===1&&d===2))return'un';if(d===2)return'far';if(d===0)return v===2?'loud':'near';return v===2?'mid':'good'}
+  if(v===2)return'loud';if(d===2)return v===0?'un':'far';if(d===0)return v===0?'near':'mid';return v===0?'good':'mid'}
+// 言い方の組み立て
+const PARTS=[['pre','前置き','ねえ、今いい？','相手が、話を聞く準備をできるよ'],['why','理由','消しゴムを忘れちゃったんだ。','困っていることが、わかるよ'],['ask','用件','消しゴム、貸してくれる？','してほしいことが、わかるよ'],['pro','これからのこと','使ったら、すぐ返すね。','先のことがわかって、安心できるよ']];
+function build(s){const[p,w,a,r]=['pre','why','ask','pro'].map(k=>s.has(k));
+  if(a){if(p&&w&&r)return['happy','もちろん。ゆっくり使ってね。','事情も、返してくれることも、わかったよ。','4つともあると、とてもていねいだね。でも、いつも全部がいるわけではないよ。仲のよい人や急ぐときは、短くてもいいよ。'];
+    if(w)return['happy','忘れたんだね。いいよ、どうぞ。','困っているんだね。貸してあげよう。','理由があると、相手は「手伝いたい」と思いやすいよ。'];
+    if(r)return['relief','うん。あとで返してね。','返してくれるなら、安心だな。','これからのことを言うと、相手は安心しやすいよ。'];
+    if(p)return['normal','うん。いいよ。','声をかけてくれたから、話を聞く準備ができたよ。','前置きがあると、相手は急におどろかなくてすむよ。'];
+    return['surprise','え？ あ、うん。いいよ。','急だったから、少しおどろいたな。','用件だけでも、伝わるよ。前置きがあると、相手は準備ができるよ。']}
+  if(w)return['puzzled',r?'えっと……、何を返すの？':'そうなんだ。……それで？',r?'返すって、何のことだろう。':'貸してほしいのかな。どうかな。','用件がないと、相手は、してほしいことを考えて当てることになるよ。'];
+  if(r)return['puzzled','えっ、何を返すの？','何のことだろう。','用件がないと、何の話なのか、伝わりにくいよ。'];
+  return['normal','うん、いいよ。どうしたの？','話の続きを、待っているよ。','前置きのあとに、用件を足すと、伝えたいことが伝わるよ。']}
+// ── 見るだけ ──
+const W=[
+{k:'ball',name:'会話は、やりとり',lead:'伝える、受け取る、返す',pages:[
+ {t:'会話では、話す人と聞く人が、入れかわるよ。',s:{bg:'class',who:'nemo'},a:[['say','you','おはよう。'],['fly'],['mood','ot','happy'],['say','ot','おはよう！'],['flyb'],['mood','you','happy']]},
+ {t:'相手は、言葉を受け取って、気持ちが動くよ。それが、表情や返事に出るよ。',s:{bg:'class',who:'nemo'},a:[['say','you','その絵、すてきだね。'],['fly'],['mood','ot','happy'],['think','ot','ほめられて、うれしいな。'],['wait',1600],['say','ot','ありがとう！']]}],
+ term:['相手の反応','表情や返事など、相手の様子のこと。話しながら、相手の反応を見て、伝え方を変えていけるよ。']},
+{k:'same',name:'同じ用件でも、変わる',lead:'言い方で、受け取り方が変わる',pages:[
+ {t:'まどを閉めてほしい、という用件だよ。まず、短く、強く言ってみるね。',s:{bg:'class',who:'ruto'},a:[['mood','you','upset'],['say','you','まど、閉めてよ！','hard'],['fly','hard'],['mood','ot','upset'],['say','ot','……急に、なに？']]},
+ {t:'同じ用件を、理由をつけて言ってみるね。',s:{bg:'class',who:'ruto'},a:[['say','you','少し寒いんだ。まどを閉めてもいい？'],['fly'],['mood','ot','happy'],['say','ot','いいよ。閉めるね。']]}],
+ term:['言葉の働き','言葉には、相手の行動をうながす働きがあるよ。言い方によって、相手の受け取り方が変わるよ。']},
+{k:'parts',name:'言い方の部品',lead:'前置き、理由、用件',pages:[
+ {t:'「前置き」は、話の前に置く言葉。相手が、話を聞く準備をできるよ。',s:{bg:'hall',who:'kunugi',my:'normal'},a:[['say','you','先生、今、よろしいですか。'],['fly'],['mood','ot','happy'],['say','ot','うん、どうぞ。']]},
+ {t:'「理由」と「用件」があると、相手は、どうすればいいかがわかるよ。',s:{bg:'hall',who:'kunugi',my:'normal'},a:[['say','you','プリントをなくしました。もう1枚もらえますか。'],['fly'],['mood','ot','relief'],['say','ot','わかった。はい、どうぞ。']]}],
+ term:['用件','相手に伝えたい、大事なことがら。']},
+{k:'vol',name:'声の大きさ',lead:'場所と距離で変える',pages:[
+ {t:'声がとどく範囲は、声の大きさで変わるよ。',s:{bg:'yard',who:'nemo',full:1,dist:'far'},a:[['vol',0],['wait',2100],['vol',1],['wait',2100],['vol',2],['mood','ot','happy'],['say','ot','聞こえたよ！']]},
+ {t:'静かな場所の近い距離では、小さい声でも、とどくよ。',s:{bg:'lib',who:'shiori',full:1,dist:'mid'},a:[['vol',0,'この本、借ります。'],['wait',1500],['mood','ot','happy'],['say','ot','はい、どうぞ。']]}],
+ term:['声の大きさ','話すときは、声の大きさ、速さ、間の取り方を変えると、伝わり方が変わるよ。']},
+{k:'dis',name:'人との距離',lead:'近い、中くらい、遠い',pages:[
+ {t:'近すぎると、落ち着かない人もいるよ。',s:{bg:'hall',who:'pino',full:1,dist:'far'},a:[['wait',500],['dist','near'],['wait',1100],['mood','ot','surprise'],['think','ot','わ、近いな……。']]},
+ {t:'腕1本分くらいあけると、話しやすい人が多いよ。相手が下がったら、少しあけてみてね。',s:{bg:'hall',who:'pino',full:1,dist:'near',mood:'surprise'},a:[['wait',500],['dist','mid'],['wait',700],['mood','ot','happy'],['think','ot','この距離だと、話しやすいな。']]}],
+ term:['距離','人と人との、はなれぐあい。ちょうどよい距離は、人や場面によってちがうよ。']},
+{k:'polite',name:'相手に合わせる',lead:'友だち、先生、店の人',pages:[
+ {t:'友だちには、ふだんの言葉で話すことが多いよ。',s:{bg:'class',who:'nemo'},a:[['say','you','これ、見てもいい？'],['fly'],['mood','ot','happy'],['say','ot','いいよ！']]},
+ {t:'先生や店の人には、「です」「ます」をつけて話すことが多いよ。',s:{bg:'shop',who:'ten'},a:[['say','you','これを、見てもいいですか。'],['fly'],['mood','ot','happy'],['say','ot','はい、どうぞ。']]}],
+ term:['敬語','相手への敬意を表す言葉。「です」「ます」をつける言い方は、丁寧語というよ。']},
+{k:'non',name:'言葉以外の伝え方',lead:'表情、身ぶり、メモ',pages:[
+ {t:'同じ「だいじょうぶ」でも、表情がちがうと、伝わることが変わるよ。',s:{bg:'class',who:'pino'},a:[['mood','you','happy'],['say','you','だいじょうぶ。'],['wait',1000],['mood','ot','relief'],['say','ot','よかった。'],['wait',1500],['clear'],['mood','you','sad'],['say','you','だいじょうぶ……。','small'],['wait',900],['mood','ot','worry'],['say','ot','ほんとうに？ 何かあった？']]},
+ {t:'話すのがむずかしいときは、カード、メモ、身ぶりでも、伝えられるよ。',s:{bg:'craft',who:'kunugi'},a:[['prop','you','card'],['pose','you','show'],['say','you','カードを見せる','note'],['fly','note'],['mood','ot','happy'],['say','ot','わかった。すぐ行くよ。']]}],
+ term:['表情・身ぶり','言葉といっしょに、気持ちを伝えるもの。言葉がなくても、伝わることがあるよ。']},
+{k:'no',name:'断られたとき',lead:'相手にも都合がある',pages:[
+ {t:'ていねいに頼んでも、断られることがあるよ。',s:{bg:'class',who:'nemo'},a:[['say','you','色えんぴつ、貸してもらえる？'],['fly'],['mood','ot','worry'],['say','ot','ごめん、今、使っているんだ。']]},
+ {t:'言い方が悪かったとは、かぎらないよ。相手にも都合があるからね。待つ、ほかの人に頼む、などの方法があるよ。',s:{bg:'class',who:'nemo',mood:'worry'},a:[['say','you','わかった。終わったら、教えてくれる？'],['fly'],['mood','ot','happy'],['say','ot','うん。あとで貸すね。']]}],
+ term:['相手の立場','相手には、相手の考えや都合があるよ。自分の気持ちも、相手の気持ちも、どちらも大切だよ。']}
+];
+// ── 問題。y:あてはまる w:ひとこと。open:どれもありえる問題 ──
+const QZ=[
+{q:'「理由」が入っている言い方は、どれかな？',s:{bg:'class',who:'nemo'},o:[['ペン、貸して。',0,'用件だけの言い方だよ。'],['ペンを忘れたから、貸してくれる？',1,'「忘れたから」が理由だよ。'],['手が冷たいんだ。まどを閉めてもいい？',1,'「手が冷たい」が理由だよ。']],ex:'理由があると、相手は、事情がわかるよ。'},
+{q:'ルトは、今、どんな気持ちだと思う？',open:1,s:{bg:'hall',who:'ruto',mood:'worry'},o:[['困っている',1,'まゆが下がって、あせをかいているね。'],['あせっている',1,'あせをかいているから、そう見えるね。'],['心配している',1,'何かを心配しているのかもしれないね。']],ex:'表情だけでは、はっきりわからないこともあるよ。「どうしたの？」と聞くと、わかるよ。'},
+{q:'話が聞き取れなかったよ。使えそうな言い方は、どれかな？',s:{bg:'hall',who:'kunugi',my:'puzzled',say:'明日は、……に集合です。'},o:[['もう一度、お願いします。',1,'もう一度聞けるね。'],['集合場所を、もう一度教えてください。',1,'どこが聞こえなかったかも、伝わるね。'],['紙に書いてもらえますか。',1,'文字で見ると、あとでも、たしかめられるね。']],open:1,ex:'聞き返し方は、いくつもあるよ。自分が言いやすいものを、使ってね。'},
+{q:'図書室で、となりの人に話すよ。まわりの人も過ごしやすい声は、どれかな？',s:{bg:'lib',who:'shiori',full:1,dist:'mid'},o:[['小さい声',1,'近いので、小さい声でもとどくよ。'],['大きい声',0,'遠くの人にも聞こえるよ。校庭なら、よく合うね。']],ex:'声の大きさは、場所と距離で変えると、伝わりやすいよ。'},
+{q:'遠くの友だちに、声をとどけたいよ。どんな方法があるかな？',s:{bg:'yard',who:'nemo',full:1,dist:'far'},o:[['近づいてから、話す',1,'近づくと、ふつうの声でもとどくね。'],['大きい声で、よぶ',1,'遠くまで、とどくね。'],['手をふって、合図する',1,'声を出さなくても、気づいてもらえるね。']],open:1,ex:'方法は、1つではないよ。場所や、自分のやりやすさで選べるね。'},
+{q:'さそいを断るよ。「代わりの案」が入っているのは、どれかな？',s:{bg:'hall',who:'ruto',mood:'happy',say:'今日、遊ぼうよ！'},o:[['今日はやめておくね。',0,'はっきり断る言い方だよ。これも、伝わりやすいよ。'],['今日は用事があるんだ。明日はどう？',1,'「明日はどう？」が、代わりの案だよ。'],['今日は休むね。土曜日なら、遊べるよ。',1,'「土曜日なら」が、代わりの案だよ。']],ex:'代わりの案は、また会いたいときに使えるよ。会いたくないときは、なくてもいいよ。'},
+{q:'「です」「ます」をつけた、丁寧語の言い方は、どれかな？',s:{bg:'shop',who:'ten'},o:[['これ、いくら？',0,'ふだんの言葉だよ。友だちや家の人と、よく使うね。'],['これは、いくらですか。',1,'「です」がついているね。'],['これを、ひとつ買います。',1,'「ます」がついているね。']],ex:'店の人や先生には、丁寧語で話すことが多いよ。'},
+{q:'「いやだ」と伝えても、続けられたよ。どんな方法があるかな？',s:{bg:'class',who:'kunugi',my:'sad'},o:[['先生に話す',1,'いっしょに考えてくれるよ。'],['家の人に話す',1,'安心できる人に話せるといいね。'],['その場から、はなれる',1,'自分を守る、大切な方法だよ。']],open:1,ex:'続くのは、あなたの言い方のせいではないよ。ひとりで、がまんしなくていいよ。'},
+{q:'お願いしたら、断られたよ。どう考えるといいかな？',s:{bg:'class',who:'nemo',mood:'worry',say:'ごめん、今は使っているんだ。'},o:[['相手にも、都合があるんだな。',1,'相手の立場で、考えられているね。'],['ほかの人にも、聞いてみよう。',1,'別の方法を、さがせるね。'],['もう、だれにも頼まない。',0,'断られると、がっかりするよね。でも、助けてくれる人は、ほかにもいるよ。']],ex:'断られても、言い方が悪かったとは、かぎらないよ。'},
+{q:'あやまるときに、「何をしたか」まで伝えているのは、どれかな？',s:{bg:'class',who:'pino',my:'sad',prop:'book'},o:[['ごめん。',0,'気持ちは伝わるね。何のことかを足すと、もっとわかりやすいよ。'],['約束の時間におくれて、ごめんね。',1,'「おくれて」が、したことだよ。'],['本を折ってしまって、ごめん。',1,'「本を折って」が、したことだよ。']],ex:'何をしたかを言うと、相手は、何についてあやまっているのかがわかるよ。'},
+{q:'声に出しにくいとき、どんな伝え方があるかな？',s:{bg:'craft',who:'kunugi',my:'shy'},o:[['紙に書いて、見せる',1,'落ち着いて、言葉を選べるね。'],['カードや絵を、指でさす',1,'すぐに伝わるね。'],['「あとで話したい」と、伝える',1,'考える時間ができるね。']],open:1,ex:'声だけが、伝え方ではないよ。自分に合う方法を、使ってね。'},
+{q:'相手が、一歩後ろに下がったよ。どうすると、話しやすくなりそうかな？',s:{bg:'hall',who:'pino',full:1,dist:'near',mood:'surprise'},o:[['少し、はなれてみる',1,'相手が落ち着ける距離に、なりそうだね。'],['「近かったかな」と、聞いてみる',1,'聞くと、相手に合わせられるね。'],['もっと、近づく',0,'声が聞こえないのかと、思ったのかな。下がったときは、近いと感じたのかもしれないよ。']],ex:'話しやすい距離は、人によってちがうよ。'}
+];
+
+// ── 画面の動き ──
+const $=s=>document.querySelector(s);
+const ICON={
+  back:'<path d="M19 7L10 16l9 9"/>',next:'<path d="M12 7l9 9-9 9"/>',read:'<path d="M5 12v8h5l7 6V6l-7 6Z" fill="currentColor"/><path d="M21 11q4 5 0 10M25 8q7 8 0 16"/>',stop:'<rect x="9" y="9" width="14" height="14" rx="2" fill="currentColor"/>',
+  help:'<path d="M11 12q0-6 5.500-6t5.500 5.500q0 3.500-3.500 5t-2.500 4.500M16 26v.5"/>',snd:'<path d="M12 23V8l12-3v15"/><circle cx="8.500" cy="23" r="3.500" fill="currentColor"/><circle cx="20.500" cy="20" r="3.500" fill="currentColor"/>',mute:'<path d="M12 23V8l12-3v15"/><circle cx="8.500" cy="23" r="3.500"/><circle cx="20.500" cy="20" r="3.500"/><path d="M4 5l24 23"/>',
+  again:'<path d="M24 12a9 9 0 1 0 1 6M25 5v8h-8"/>',check:'<path d="M7 17l6 6L25 9"/>',eye:'<path d="M3 16Q16 3 29 16Q16 29 3 16Z"/><circle cx="16" cy="16" r="4" fill="currentColor"/>',heart:'<path d="M16 26C2 16 7 6 13 8q3 1 3 4 0-3 3-4c6-2 11 8-3 18Z"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${ICON[n]}</svg>`;
+const sp=()=>`<button type="button" class="sp" data-act="say" aria-label="声で聞く">${ic('read')}</button>`;
+const S=(s,cls='',tag='p',say)=>`<${tag} class="say ${cls}" data-say="${esc(say||s)}"><span class="tx">${R(s)}</span>${sp()}</${tag}>`;
+const B=(act,arg,label,cls='',icon='')=>`<button type="button" class="btn ${cls}" data-act="${act}" data-arg="${esc(String(arg??''))}">${icon&&icon!=='next'?ic(icon):''}<span>${R(label)}</span>${icon==='next'?ic(icon):''}</button>`;
+const ses={get(k,d){try{return JSON.parse(sessionStorage.getItem('kaiwa_'+k))??d}catch(e){return d}},set(k,v){try{sessionStorage.setItem('kaiwa_'+k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(ses.get('done',[])),notes=ses.get('notes',[]);
+const mark=k=>{done.add(k);ses.set('done',[...done])};
+let cfg=Object.assign({n:4,quiz:6,mind:true},store.get('cfg',{}));
+let ruby=store.get('ruby',true),tts=store.get('tts',true);
+let acts={},backTo=null,alive=0,st=null;
+const main=$('#main'),intro=$('#intro');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const setNow=t=>{$('#now span').innerHTML=R(t)};
+function toast(t){const e=$('#toast');e.innerHTML=R(t);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function screen(html,{now,back,on,cls=''}){Voice.stop();curStage?.kill();st=null;alive++;main.className=cls;main.innerHTML=html;main.scrollTop=0;acts=on||{};backTo=back||null;$('#back').hidden=!back;setNow(now)}
+// 上（スマホ横は左）にぶたい、下に手もと。ぶたいは同じ場面のあいだ、そのまま使う
+const PH=['場面','伝える','反応','くらべる'];
+function play(o){if(!st||st.dead||!$('#stage')||o.fresh){screen('<section id="stage"></section><section id="panel"></section>',{...o,cls:'play'});st=new Stage($('#stage'),o.stage)}else{Voice.stop();alive++;acts=o.on||{};backTo=o.back||null;$('#back').hidden=!o.back;setNow(o.now)}panel(o);return alive}
+function panel(o){const ph=o.phase==null?'':`<ol class="ph" aria-label="いまの段階">${PH.map((p,i)=>`<li class="${i===o.phase?'on':i<o.phase?'was':''}"${i===o.phase?' aria-current="step"':''}><i>${i+1}</i><b>${R(p)}</b></li>`).join('')}</ol>`;
+  const p=$('#panel');p.className=o.tall?'tall':'';p.innerHTML=`<div class="pin scroll">${ph}<div class="body">${o.body||''}</div></div>${o.foot?`<div class="foot">${o.foot}</div>`:''}`;if(o.on)acts=o.on;if(o.now)setNow(o.now);void p.offsetWidth}
+const dots=(n,i)=>`<div class="dots" role="img" aria-label="${n}まい中${i+1}まい目">${Array.from({length:n},(_,k)=>`<i class="${k===i?'on':k<i?'was':''}"></i>`).join('')}</div>`;
+// ── ホーム ──
+function home(){
+  screen(`<div class="hero"><div id="hs"></div><header><p class="sub">${R('会話の練習')}</p><h1>${R('言い方を、')}<br>${R('変えてみたら')}</h1></header></div>
+  <nav class="gates">
+   <div class="gate"><button data-act="watch">${ic('eye')}<strong>${R('見るだけ')}</strong><small>${R('会話のようすを、見るよ')}</small></button></div>
+   <div class="gate b"><button data-act="try"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h17v11H11l-5 5v-5H4Z"/><path d="M25 12h3v11h-2v4l-4-4H13v-2"/></svg><strong>${R('さわって試す')}</strong><small>${R('言い方を選んで、反応を見るよ')}</small></button></div>
+   <div class="gate"><button data-act="quiz"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9l3 3 5-6M4 22l3 3 5-6M17 9h11M17 22h11"/></svg><strong>${R('問題')}</strong><small>${R('どうするか、考えるよ')}</small></button></div>
+  </nav><button class="adult" data-act="adult">${R('先生・家の人へ')}</button>`,
+  {now:'やりたいものを、選んでね',on:{watch:watchMenu,try:tryMenu,quiz:quizStart,adult:adultPage},cls:'home'});
+  st=new Stage($('#hs'),{bg:'class',who:'nemo',tight:1,label:'あなたとネモが話している絵'});st.home=1;const me=alive,go=async()=>{const L=[['soft','happy','happy'],['hard','upset','upset'],['small','shy','puzzled'],['note','normal','happy']];
+    for(let i=0;me===alive;i=(i+1)%4){const[k,a,b]=L[i];await st.wait(700);st.you.mood(a,k==='note'?'show':undefined);st.you.setProp(k==='note'?'photo':'');if(!['note'].includes(k))st.you.talkT=.8;if(k==='hard')st.you.hop=.8;await st.wait(350);await st.fly(k,1);st.ot.mood(b);await st.wait(2300);st.you.setProp('');st.you.mood('normal');st.ot.mood('normal')}};go();
+}
+// ── 見るだけ ──
+const thumb=(who,m,m2='normal')=>`<span class="th">${face('you',m2)}${face(who,m,{f:-1})}</span>`;
+function watchMenu(){const T=['happy','upset','relief','surprise','surprise','happy','worry','worry'],Y=['happy','upset','normal','normal','normal','normal','sad','worry'];
+  screen(`<div class="scroll menu"><div class="cards big8">${W.map((w,i)=>`<button class="card" data-act="go" data-arg="${i}">${thumb(w.pages[0].s.who,T[i],Y[i])}<span class="ct"><strong>${R(w.name)}</strong><small>${R(w.lead)}</small></span>${done.has('w'+w.k)?`<em>${ic('check')}${R('見たよ')}</em>`:''}</button>`).join('')}</div></div>`,{now:'見たいものを、選んでね',back:home,on:{go:i=>watch(+i,0)}})}
+async function script(L,me){const ok=()=>me===alive;for(const[a,x,y,z]of L){if(!ok())return;
+    if(a==='say'){st.say(x,y,z||'soft');await st.wait(500+Math.min(1500,y.length*70))}else if(a==='think'){st.say(x,y,'think');await st.wait(1300)}
+    else if(a==='fly'){await st.fly(x||'soft')}else if(a==='flyb')await st.fly('soft',1,'ot');else if(a==='mood'){st[x].mood(y);await st.wait(320)}else if(a==='pose')st[x].pose(y);else if(a==='prop')st[x].setProp(y);
+    else if(a==='wait')await st.wait(x);else if(a==='dist'){st.dist(x);await st.wait(900)}else if(a==='vol'){st.setReach([150,300,560][x]);st.clear();st.say('you',y||'おーい！',['small','soft','soft'][x]);await st.wait(200)}else if(a==='clear')st.clear()}}
+function watch(i,p){const w=W[i],g=w.pages[p],end=p===w.pages.length-1;if(end)mark('w'+w.k);
+  const me=play({fresh:1,stage:g.s,now:`「${w.name}」を、見ているよ`,back:watchMenu,
+    body:`${dots(w.pages.length,p)}${S(g.t,'big')}${end?`<div class="term"><small>${R('学習の言葉')}</small>${S(w.term[0],'','strong')}${S(w.term[1])}</div>`:''}`,
+    foot:`${B('r','','もう一度見る','sub','again')}${p?B('p',p-1,'もどる','sub','back'):''}${end?(i<W.length-1?B('w',i+1,'次の説明','main','next'):B('m','','説明を選ぶ','main')):B('p',p+1,'次へ','main','next')}`,
+    on:{r:()=>watch(i,p),p:x=>watch(i,+x),w:x=>watch(+x,0),m:watchMenu}});
+  st.wait(600).then(()=>script(g.a,me))}
+// ── さわって試す ──
+function tryMenu(){const M={pen:'happy',invite:'happy',book:'sad',help:'relief',again:'puzzled',stop:'surprise',cheer:'sad',join:'happy',lib:'surprise',where:'puzzled',change:'worry',pass:'relief'};
+  const card=(s,i)=>`<button class="card" data-act="go" data-arg="${i}">${thumb(s.who,M[s.k],s.my||'normal')}<span class="ct"><small class="ty">${R(s.type)}</small><strong>${R(s.name)}</strong></span>${done.has('s'+s.k)?`<em>${ic('check')}${R('試したよ')}</em>`:''}</button>`;
+  screen(`<div class="scroll menu"><h2>${R('自由に試す')}</h2><div class="cards lab"><button class="card" data-act="voice"><span class="th">${face('you','happy')}<svg viewBox="0 0 90 120" class="wv" aria-hidden="true"><path d="M20 40q18 20 0 40M42 24q34 36 0 72M64 8q50 52 0 104" fill="none" stroke="${C.you}" stroke-width="8" stroke-linecap="round"/></svg></span><span class="ct"><strong>${R('声と距離')}</strong><small>${R('人を動かして、声のとどき方を見るよ')}</small></span></button>
+  <button class="card" data-act="parts"><span class="th"><svg viewBox="0 0 220 120" aria-hidden="true" class="wv2">${[[10,'#ffd34d'],[62,'#bcd2fb'],[114,'#f7c7a3'],[166,'#c4e3c6']].map(([x,c],i)=>`<rect x="${x}" y="${34+i%2*8}" width="44" height="52" rx="12" fill="${c}" stroke="${C.ink}" stroke-width="4"/>`).join('')}</svg></span><span class="ct"><strong>${R('言い方の組み立て')}</strong><small>${R('言葉を足したり、減らしたりするよ')}</small></span></button></div>
+  <h2>${R('学校で')}</h2><div class="cards rows">${SC.map((s,i)=>s.g==='学校'?card(s,i):'').join('')}</div><h2>${R('店で')}</h2><div class="cards rows">${SC.map((s,i)=>s.g==='店'?card(s,i):'').join('')}</div>${notes.length?`<div class="mynote"><h2>${R('自分が言いやすい言い方')}</h2><ul>${notes.map(n=>`<li><small>${R(n[0])}</small>${S(n[1])}</li>`).join('')}</ul></div>`:''}</div>`,
+  {now:'試したい場面を、選んでね',back:home,on:{go:i=>scene(+i),voice:voiceLab,parts:partsLab}})}
+let sc=null;
+const stageOf=d=>({bg:d.bg,who:d.who,my:d.my,mood:d.mood,prop:d.prop,oprop:d.oprop,away:d.away,full:d.full,dist:d.steps?'far':d.dist});
+function scene(i){const d=SC[i];let L=(d.c||[]).map((c,k)=>k);if(L.length>cfg.n){const ok=L.filter(k=>d.c[k].ok),no=L.filter(k=>!d.c[k].ok);L=[ok[0],no[0],ok[1],...no.slice(1),...ok.slice(2)].filter(x=>x!=null).slice(0,cfg.n)}
+  sc={i,d,tried:[],order:shuffle(L),v:null,dd:null};
+  play({fresh:1,stage:stageOf(d),now:'どんな場面か、見てね',phase:0,back:tryMenu,body:`<div class="hd2"><small>${R(d.type)}</small><h2>${R(d.name)}</h2></div>${S(d.intro,'big')}`,foot:B('n','','言い方を選ぶ','main','next'),on:{n:()=>d.steps?pickDist():d.volStep?pickVol():choose()}});
+  if(d.steps){st.camD=D.far;$('#panel .btn span').innerHTML=R('距離を選ぶ')}else if(d.volStep)$('#panel .btn span').innerHTML=R('声の大きさを選ぶ');
+  if(d.first){const me=alive;st.wait(500).then(()=>{if(me===alive)st.say('ot',d.first)})}}
+function reset(){const d=sc.d;st.clear();st.setReach(0);st.fxg.innerHTML='';st.fx=[];st.ot.face=d.away?1:-1;st.you.setProp(d.prop);st.you.mood(d.my||'normal');st.ot.mood(d.mood||'normal');if(!d.steps)st.dist('mid');if(d.first)st.say('ot',d.first,'soft',{mute:1})}
+const opts=(L)=>`<div class="opts n${L.length}">${L.map(([act,arg,t,sub,tag])=>`<div class="opt say" data-say="${esc(t)}"><button type="button" class="oc" data-act="${act}" data-arg="${arg}"><span class="tx">${R(t)}</span>${sub?`<small>${R(sub)}</small>`:''}${tag?`<em>${ic('check')}${R(tag)}</em>`:''}</button>${sp()}</div>`).join('')}</div>`;
+function pickDist(){reset();st.ot.pose(st.o.oprop?'down':undefined);play({now:'どこで話すか、選んでね',phase:1,back:tryMenu,body:S('どのくらいの距離で、話す？','big')+opts(DIS.map((x,i)=>['d',i,x[1],x[2]])),foot:'',on:{d:i=>{sc.dd=+i;st.dist(DIS[i][0]);pickVol()}}})}
+function pickVol(){const d=sc.d;if(!d.steps)reset();const L=()=>opts(VOL.map((x,i)=>['v',i,x[0],x[1]]));
+  play({now:'声の大きさを、選んでね',phase:1,back:tryMenu,body:S('どのくらいの声で、話す？','big')+L(),foot:d.steps?B('b','','距離を選び直す','sub','back'):'',on:{b:pickDist,v:i=>{sc.v=+i;if(d.steps)runGrid();else choose()}}})}
+function choose(){if(!sc.d.volStep)reset();else{st.clear();st.setReach([130,290,480][sc.v])}
+  play({now:'言い方を、選んでね',phase:1,back:tryMenu,body:S(sc.d.ask+(sc.d.volStep?`（${VOL[sc.v][0]}）`:''),'big')+opts(sc.order.map(k=>{const c=sc.d.c[k];return['c',k,c.t,'',sc.tried.some(t=>t.k===k&&t.v===sc.v)?'試した':'']})),foot:sc.d.volStep?B('b','','声を選び直す','sub','back'):'',on:{c:k=>run(+k),b:pickVol}})}
+const waiting=()=>`<div class="wait">${S('相手の反応を、見てね。','big')}</div>`;
+// えらんだ言い方を、伝える
+async function run(k){const d=sc.d;let c={...d.c[k]};const kind=c.k||'soft',spk=kind!=='quiet'&&kind!=='note';
+  let un=0;if(d.volStep&&spk){if(sc.v===0){Object.assign(c,d.un,{ok:0});un=1}else if(sc.v===2&&kind!=='hard')Object.assign(c,d.lo)}
+  const me=play({now:'相手の反応を、見てね',phase:2,back:tryMenu,body:waiting(),on:{}});st.clear();
+  st.you.mood(c.my||'normal',c.pose);if(c.prop)st.you.setProp(c.prop);if(c.dist){st.dist(c.dist);await st.wait(500)}if(me!==alive)return;
+  const vis=d.volStep&&spk?['small','soft','soft'][sc.v]:kind;st.say('you',c.say||c.t.replace(/（.*?）/g,''),kind==='hard'?(sc.v===0&&d.volStep?'small':'hard'):vis);if(kind==='note'&&c.say){const s=st.bubs.you.querySelector('small');s.innerHTML=R('あなた（見せながら）')}
+  await st.wait(REDUCE?200:Math.min(1900,700+c.t.length*45));if(me!==alive)return;await st.fly(kind==='hard'&&!un?'hard':kind==='soft'?vis:kind,un?.55:1);if(me!==alive)return;
+  if(!un){if(st.ot.face>0){st.ot.face=-1}if(c.m1){st.ot.mood(c.m1);await st.wait(1000);if(me!==alive)return}st.ot.mood(c.m);SFX[c.m==='happy'||c.m==='relief'?'good':'think']()}
+  await st.wait(450);if(me!==alive)return;st.say('ot',c.r,un||/^……。/.test(c.r)?'quiet':['sad','worry'].includes(c.m)?'small':'soft');await st.wait(Math.min(1500,500+c.r.length*50));if(me!==alive)return;
+  addTried({k,v:d.volStep?sc.v:null,t:c.t+(d.volStep&&spk?`（${VOL[sc.v][0]}）`:''),raw:c.t,m:c.m,r:c.r,un});result(c)}
+async function runGrid(){const d=sc.d,v=sc.v,x=sc.dd,key=gridKey(d,x,v),[m,r,f,n]=d.tx[key];const un=key==='un';
+  const me=play({now:'相手の反応を、見てね',phase:2,back:tryMenu,body:waiting(),on:{}});st.clear();await st.wait(450);if(me!==alive)return;
+  st.setReach(d.noise?[[150,290,560],[150,290,560],[150,290,560]][x][v]:[260,440,620][v]);st.you.mood('normal',d.k==='join'&&x>0?'wave':undefined);st.say('you',d.line,v===0?'small':'soft');if(v===2)st.you.hop=.8;await st.wait(900);if(me!==alive)return;await st.fly(v===0?'small':'soft',un?.5:1);if(me!==alive)return;
+  if(!un){st.ot.mood(m);SFX[m==='happy'||m==='relief'?'good':'think']()}await st.wait(450);if(me!==alive)return;st.say('ot',r,un?'quiet':'soft');await st.wait(900);if(me!==alive)return;st.setReach(0);
+  addTried({k:key+x+v,t:`${DIS[x][1]}距離・${VOL[v][0]}`,raw:`${DIS[x][1]}距離で、${VOL[v][0]}`,m,r,un});result({m,r,f,n})}
+function addTried(t){sc.tried=sc.tried.filter(x=>x.t!==t.t);sc.tried.push(t)}
+function result(c){const d=sc.d,many=sc.tried.length>=2;
+  panel({now:many?'ほかの言い方と、くらべてみてね':'反応を見たら、別の伝え方も試してね',phase:2,body:`<div class="res"><div class="feel">${face(d.who,c.m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[c.m].w)}</strong>${cfg.mind?S(c.f):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(c.n)}</div></div>`,
+    foot:B('r','',d.steps?'距離や声を変えてみる':'言い方を変えてみる',many?'sub':'main','again')+(many?B('z','','くらべる','main','next'):''),on:{r:()=>d.steps?pickDist():d.volStep?pickVol():choose(),z:review}})}
+function review(){const d=sc.d;mark('s'+d.k);let pick=null;const L=sc.tried.slice(-4),ex=(d.c||[]).filter(c=>c.ok&&!L.some(t=>t.raw===c.t));
+  const draw=()=>{const y=$('.pin')?.scrollTop||0;screen(`<div class="scroll review"><h2 class="say" data-say="自分が言いやすいのは、どれかな？"><span class="tx">${R('自分が言いやすいのは、どれかな？')}</span>${sp()}</h2><p class="ld">${R('正しい言い方は、1つではないよ。')}</p>
+   <div class="cmp n${L.length}">${L.map((t,i)=>`<article class="${pick===i?'on':''}"><div class="mine">${S(t.t,'','p',t.raw)}</div><div class="arr">${ic('next')}</div><div class="thr">${face(d.who,t.m,{f:-1})}<div><small>${R(MOOD[t.m].w)}</small>${S(t.r)}</div></div><button class="btn pick ${pick===i?'main':'sub'}" aria-pressed="${pick===i}" data-act="p" data-arg="${i}">${ic(pick===i?'check':'heart')}<span>${R(pick===i?'これを選んだよ':'これが言いやすい')}</span></button></article>`).join('')}</div>
+   ${ex.length?`<div class="ex"><h3>${R('こんな伝え方もあるよ')}</h3>${ex.map(c=>S(c.t)).join('')}</div>`:''}${d.end?`<div class="ex care">${S(d.end)}</div>`:''}</div><div class="foot solo">${B('a','','もっと試す','sub','again')}${B('m','','ほかの場面へ','main','next')}</div>`,
+   {now:pick==null?'試した伝え方を、くらべてね':'選んだ言い方は、「さわって試す」の画面に残るよ',back:tryMenu,cls:'rev',on:{a:()=>{const t=sc.tried;scene(sc.i);sc.tried=t},m:tryMenu,p:i=>{pick=+i;SFX.good();notes=notes.filter(n=>n[0]!==d.name);notes.push([d.name,L[i].raw]);ses.set('notes',notes);const s=$('.review').scrollTop;draw();$('.review').scrollTop=s}}})};draw()}
+// ── 声と距離の実験 ──
+function voiceLab(){const P=[['lib','静かな図書室',1.3,'shiori'],['class','休み時間の教室',.95,'nemo'],['yard','にぎやかな校庭',.68,'ruto']];let pl=1,v=3,d=300;const R0=[0,135,215,330,500,760];
+  const m=()=>Math.max(.5,Math.round((d-90)/90*2)/2);
+  const judge=()=>{const r=R0[v]*P[pl][2],q=r/d;if(q<.98)return['normal','聞こえない','声が、とどいていないよ。'];if(q>3.1||(pl===0&&r>520))return['surprise','大きすぎる',pl===0&&q<=3.1?'相手には聞こえるけれど、まわりの人にも聞こえるよ。':'相手は、びっくりしているよ。'];if(d<150)return['normal','聞こえる','聞こえるよ。でも、少し近いと感じる人もいるよ。'];if(q<1.25)return['puzzled','少し聞き取りにくい','とどいたけれど、聞き返されるかもしれないね。'];return['happy','聞きやすい','ちょうど、聞きやすいみたいだね。']};
+  const upd=()=>{const[md,w,t]=judge();if(st.ot.moodName!==md)st.ot.mood(md);st.setReach(R0[v]*P[pl][2]);$('#lv').innerHTML=`<strong class="${md==='happy'?'g':''}">${R(w)}</strong>${S(t)}`;$('#vv').textContent=v;$('#dm').textContent=m();$('#sv').setAttribute('aria-label','声の大きさ '+v)};
+  const go=()=>{play({fresh:1,stage:{bg:P[pl][0],who:P[pl][3],full:1,dist:d,label:'人を左右に動かせる絵'},now:'人を動かして、声のとどき方を見てね',back:tryMenu,
+    body:`<div class="labp"><div class="ctl"><div class="row"><span>${R('声の大きさ')}</span><div class="stp" id="sv"><button data-act="v" data-arg="-1" aria-label="小さくする">▽</button><b id="vv"></b><button data-act="v" data-arg="1" aria-label="大きくする">△</button></div></div><div class="row"><span>${R('距離')}</span><div class="stp"><button data-act="d" data-arg="-45" aria-label="近づく">▽</button><b><span id="dm"></span><small>m</small></b><button data-act="d" data-arg="45" aria-label="はなれる">△</button></div></div>
+    <div class="row pl"><span>${R('場所')}</span><div class="seg">${P.map((p,i)=>`<button data-act="p" data-arg="${i}" aria-pressed="${i===pl}">${R(p[1])}</button>`).join('')}</div></div></div><div class="out"><small>${R('相手の聞こえ方')}</small><div id="lv"></div></div></div>`,
+    foot:B('h','','声を聞いてみる','sub','read'),
+    on:{v:x=>{v=Math.max(1,Math.min(5,v+ +x));SFX.tap();upd()},d:x=>{d=Math.max(125,Math.min(540,d+ +x));st.dist(d);SFX.tap();upd()},p:x=>{pl=+x;SFX.tap();go()},
+      h:()=>{if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}const q=R0[v]*P[pl][2]/d;st.you.talkT=1.2;Voice.read([{text:'こんにちは。',vol:q<.98?.04:Math.min(1.6,.2*q*q*.5+.12)}])}}});
+    st.camD=540;st.cam=null;st.frame(0);st.lay();const el=$('#stage');el.classList.add('drag');let id=null;
+    const mv=e=>{if(e.pointerId!==id)return;const r=el.getBoundingClientRect(),x=Math.abs(e.clientX-r.left-r.width/2)/st.cam.s;d=Math.max(125,Math.min(540,x*2));st.dist(d);upd()};
+    el.onpointerdown=e=>{if(id!=null)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/st.cam.s;if(Math.min(Math.abs(x-st.you.x),Math.abs(x-st.ot.x))>95)return;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}st.you.drag=st.ot.drag=true;el.classList.add('grab')};
+    el.onpointermove=mv;el.onpointerup=el.onpointercancel=e=>{if(e.pointerId===id){id=null;st.you.drag=st.ot.drag=false;el.classList.remove('grab')}};
+    el.insertAdjacentHTML('beforeend',`<div class="hint">${R('人を、左右に動かせるよ')}</div>`);upd()};go()}
+// ── 言い方の組み立て ──
+function partsLab(){const on=new Set(['ask']);const seen=new Set();
+  const list=()=>PARTS.map(([k,n,t,w])=>`<button type="button" class="part ${on.has(k)?'on':''}" role="switch" aria-checked="${on.has(k)}" data-act="t" data-arg="${k}"><small>${R(n)}</small><span>${R(t)}</span><em>${on.has(k)?ic('check')+R('入れる'):R('入れない')}</em></button>`).join('');
+  const text=()=>PARTS.filter(p=>on.has(p[0])).map(p=>p[2]).join('');
+  const edit=(fresh)=>{play({fresh,stage:{bg:'class',who:'nemo'},now:'入れる言葉を、選んでね',back:tryMenu,body:S('消しゴムを貸してほしいよ。どの言葉を入れる？','big')+`<div class="parts">${list()}</div>`,foot:on.size?B('go','','言ってみる','main','next'):`<p class="hintline"><span>${R('1つ以上、選んでね')}</span></p>`,on:{t:k=>{on.has(k)?on.delete(k):on.add(k);SFX.tap();edit()},go:say}});if(on.size)st.say('you',text(),'soft',{mute:1});else st.clear();st.clear('ot');st.ot.mood('normal');st.you.mood('normal')};
+  const say=async()=>{const[m,r,f,n]=build(on);seen.add([...on].sort().join());const me=play({now:'相手の反応を、見てね',back:tryMenu,body:waiting(),on:{}});st.say('you',text());await st.wait(Math.min(2200,700+text().length*45));if(me!==alive)return;await st.fly();if(me!==alive)return;st.ot.mood(m);SFX[m==='happy'||m==='relief'?'good':'think']();await st.wait(400);if(me!==alive)return;st.say('ot',r);await st.wait(900);if(me!==alive)return;
+    panel({now:'言葉を足したり、減らしたりしてみてね',body:`<div class="res"><div class="feel">${face('nemo',m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[m].w)}</strong>${cfg.mind?S(f):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(n)}</div></div>`,foot:B('b','','言葉を変えてみる','main','again'),on:{b:()=>edit()}})};
+  edit(1)}
+// ── 問題 ──
+let qz=null;
+function quizStart(){qz={L:shuffle(QZ).slice(0,cfg.quiz),i:0};quiz()}
+function quiz(){const q=qz.L[qz.i],sel=new Set(),O=shuffle(q.o.map((o,i)=>i)),n=q.o.filter(o=>o[1]).length;
+  const body=()=>`<div class="qh">${dots(qz.L.length,qz.i)}</div>${S(q.q,'big')}<p class="ld">${R(q.open?'そう思うものを、いくつ選んでもいいよ。':'あてはまるものを、全部選んでね。')}</p><div class="opts n${O.length}">${O.map(i=>`<div class="opt chk say ${sel.has(i)?'on':''}" data-say="${esc(q.o[i][0])}"><button type="button" class="oc" role="checkbox" aria-checked="${sel.has(i)}" data-act="s" data-arg="${i}"><i>${sel.has(i)?ic('check'):''}</i><span class="tx">${R(q.o[i][0])}</span></button>${sp()}</div>`).join('')}</div>`;
+  const foot=()=>sel.size?B('ok','','これにする','main','next'):`<p class="hintline"><span>${R('1つ以上、選んでね')}</span></p>`;
+  const on={s:i=>{i=+i;sel.has(i)?sel.delete(i):sel.add(i);SFX.tap();panel({body:body(),foot:foot(),on})},ok:()=>{const hit=[...sel].filter(i=>q.o[i][1]).length,all=hit===n&&sel.size===n;if(q.open||all)SFX.good();else SFX.think();
+      panel({tall:1,now:'説明を、読んでみてね',body:`${S(q.open?'どれも、よい考えだよ。':all?'そのとおり！':hit?'いいところに、気づいたね。':'そう考えたんだね。ほかの見方も、見てみてね。','big')}<ul class="ans a${O.length}">${O.map(i=>`<li class="${q.o[i][1]?'y':''}"><em>${q.o[i][1]?ic('check')+R(q.open?'ありえる':'あてはまる'):R('あてはまらない')}</em><div><b>${R(q.o[i][0])}</b>${sel.has(i)?`<mark>${R('選んだ')}</mark>`:''}${S(q.o[i][2])}</div></li>`).join('')}</ul><div class="tip"><small>${R('気づき')}</small>${S(q.ex)}</div>`,
+        foot:B('n','',qz.i<qz.L.length-1?'次の問題':'ふり返る','main','next'),on:{n:()=>{qz.i++;qz.i<qz.L.length?quiz():quizEnd()}}})}};
+  play({fresh:1,stage:q.s,now:q.open?'自分の考えを、選んでね':'あてはまるものを、選んでね',back:home,body:body(),foot:foot(),on});
+  if(q.s.say){const me=alive;st.wait(450).then(()=>{if(me===alive)st.say('ot',q.s.say)})}}
+function quizEnd(){play({fresh:1,stage:{bg:'class',who:'nemo',my:'happy',mood:'happy'},now:'問題は、これで終わりだよ',back:home,body:`${S(`${qz.L.length}問、考えたね。`,'big')}${S('言い方も、伝える方法も、いくつもあるよ。次に会話をするとき、1つ試してみてね。')}`,foot:B('q','','もう一度、問題をする','sub','again')+B('t','','場面で試す','main','next'),on:{q:quizStart,t:tryMenu}});SFX.good();const me=alive;st.wait(400).then(()=>{if(me===alive)st.say('ot','いっしょに考えてくれて、ありがとう！')})}
+// ── 最初の説明 ──
+const pic=(a,b,mid)=>`<div class="ip">${a}${mid}${b}</div>`;
+const mini=(t,cls)=>`<span class="mb ${cls||''}">${R(t)}</span>`;
+const INTRO=[
+  {h:'伝え方で、反応が変わるよ',t:'同じ用件でも、言い方で、相手の表情と返事が変わるよ。',a:()=>`<div class="iv"><div>${mini('早くして！','hard')}${face('nemo','upset',{f:-1})}<b>${R('むっとした')}</b></div><div>${mini('手伝ってくれる？')}${face('nemo','happy',{f:-1})}<b>${R('うれしい')}</b></div></div>`},
+  {h:'正しい言い方は、1つではないよ',t:'どれを選んでも、だいじょうぶ。何度でも、やり直せるよ。',a:()=>`<div class="iv three">${[['言葉で','soft','happy'],['カードで','note','happy'],['身ぶりで','note','relief']].map((x,i)=>`<div>${face(['pino','kunugi','ruto'][i],x[2],{f:-1})}${mini(x[0],x[1])}</div>`).join('')}</div>`},
+  {h:'さわり方',t:'言い方を選ぶ。反応を見る。言い方を変えて、くらべる。',a:()=>`<ol class="is"><li><i>1</i><span class="fakeb">${R('言い方')}</span><b>${R('選ぶ')}</b></li><li><i>2</i>${face('nemo','surprise',{f:-1})}<b>${R('反応を見る')}</b></li><li><i>3</i><span class="ag">${ic('again')}</span><b>${R('変えてみる')}</b></li></ol>`},
+  {h:'いつでも使えるボタン',t:'画面の上にあるよ。',a:()=>`<ul class="ik">${[['read','読み上げ','文の横に、声で聞くボタンを出すよ'],['','ふりがな','出したり、消したりできるよ'],['snd','音','音を、出したり消したりできるよ'],['help','説明','この説明を、もう一度見られるよ']].map(k=>`<li><i>${k[0]?ic(k[0]):'<b>あ</b>'}</i><div><strong>${R(k[1])}</strong><span>${R(k[2])}</span></div></li>`).join('')}</ul>`}
+];
+let inI=0;
+function openIntro(){Voice.stop();inI=0;intro.hidden=false;introDraw()}
+function closeIntro(){Voice.stop();intro.hidden=true;intro.innerHTML='';ses.set('intro',1)}
+function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="btn sub skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="ia">${p.a()}</div>${S(p.h,'ihd','h2')}${S(p.t,'itx')}<div class="ifo">${inI?B('ib','','もどる','sub','back'):'<span></span>'}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div>`}
+const introActs={skip:closeIntro,in:()=>{inI++;introDraw()},ib:()=>{inI--;introDraw()}};
+// ── 先生・家の人へ ──
+function adultPage(){const lim={n:[2,4],quiz:[3,QZ.length]};const setV=(k,x)=>{cfg[k]=Math.max(lim[k][0],Math.min(lim[k][1],Math.round(+x)||lim[k][0]));store.set('cfg',cfg);const e=$('#s_'+k);if(e)e.value=cfg[k]};
+  const step=(k,t)=>`<div class="set"><span>${R(t)}</span><div class="stp"><button data-act="dn" data-arg="${k}" aria-label="へらす">▽</button><input id="s_${k}" inputmode="numeric" value="${cfg[k]}" aria-label="${t}"><button data-act="up" data-arg="${k}" aria-label="ふやす">△</button></div></div>`;
+  screen(`<div class="scroll adultp"><article><h2>${R('ねらい')}</h2><p>${R('学校や店で、伝え方によって相手の反応が変わることを体験します。正しい言い方を1つに決めず、自分が言いやすい伝え方を見つけることを大切にしています。')}</p>
+  <h2>${R('授業での使い方（例）')}</h2><ol><li>${R('「見るだけ」の「同じ用件でも、変わる」を、全員で見る。')}</li><li>${R('「さわって試す」から場面を1つ選び、2つ以上の伝え方をくらべる。')}</li><li>${R('「自分が言いやすい」伝え方を選び、二人組で声に出して練習する。')}</li></ol>
+  <h2>${R('設定（この端末だけに残ります）')}</h2>${step('n','言い方の選択肢の数')}${step('quiz','問題の数')}<div class="set"><span>${R('相手の心の中を、文で見せる')}</span><button class="btn sub" role="switch" aria-checked="${cfg.mind}" data-act="mind">${R(cfg.mind?'見せる':'見せない')}</button></div>
+  <h2>${R('教科とのつながり')}</h2><p>${R('国語科の「話すこと・聞くこと」（相手の反応をふまえて話す、相手や場に応じた言葉遣い、敬語）と、道徳科の「礼儀」「相互理解、寛容」、自立活動の「コミュニケーション」「人間関係の形成」につながります。')}</p>
+  <h2>${R('気をつけていること')}</h2><ul><li>${R('登場人物、学校、店は、すべて架空です。')}</li><li>${R('相手の反応は1つの例です。同じ言い方でも、人や関係によって受け取り方はちがいます。')}</li><li>${R('声の範囲と距離は、違いがわかりやすいように図にしたもので、正確な測定ではありません。')}</li><li>${R('「やめてほしい」場面では、生徒が実際の出来事を思い出すことがあります。話を聞ける時間を用意してください。')}</li><li>${R('選んだ言い方と「試したよ」の印は、画面を閉じると消えます。')}</li></ul>
+  <p class="fine">読み上げは「ぴよよみあげ」（chibi-tts / chibi-runtime、Copyright 2026 Sakasegawa、Apache License 2.0）を使います。最初に使うときに声のデータを読みこみ、用意ができるまでや、使えないときは、端末の声で読みます。</p></article></div>`,
+  {now:'大人の方へのページです',back:home,on:{up:k=>setV(k,cfg[k]+1),dn:k=>setV(k,cfg[k]-1),mind:(_,b)=>{cfg.mind=!cfg.mind;store.set('cfg',cfg);b.innerHTML=R(cfg.mind?'見せる':'見せない');b.setAttribute('aria-checked',cfg.mind)}}});
+  ['n','quiz'].forEach(k=>{const e=$('#s_'+k);e.onchange=()=>setV(k,e.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)))})}
+// ── 上のボタン ──
+function sayNear(b){const w=b.closest('[data-say]');if(!w)return;if(Voice.playing&&w.classList.contains('reading')){Voice.stop();return}if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}Voice.read([{el:w,text:P(w.dataset.say)}])}
+const tog=(id,on)=>{const b=$(id);b.setAttribute('aria-pressed',on);b.querySelector('em').innerHTML=R(on?'あり':'なし')};
+function setTop(){document.documentElement.classList.toggle('norb',!ruby);document.documentElement.classList.toggle('notts',!tts);tog('#ruby',ruby);tog('#tts',tts);tog('#snd',soundOn);$('#snd .ibx').innerHTML=ic(soundOn?'snd':'mute');st?.lay()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
+  if(b.id==='back'){SFX.tap();backTo&&backTo();return}
+  if(b.id==='ruby'){ruby=!ruby;store.set('ruby',ruby);setTop();SFX.tap();return}
+  if(b.id==='tts'){tts=!tts;store.set('tts',tts);if(!tts)Voice.stop();else Voice.load();setTop();SFX.tap();return}
+  if(b.id==='snd'){soundOn=!soundOn;store.set('sound',soundOn);if(!soundOn)Voice.stop();setTop();SFX.tap();return}
+  if(b.id==='help'){SFX.tap();openIntro();return}
+  const a=b.dataset.act;if(!a)return;if(a==='say'){sayNear(b);return}
+  const set=!intro.hidden?introActs:acts;if(set[a]){if(b.matches('.btn,.card,.gate button,.oc'))SFX.tap();set[a](b.dataset.arg,b)}});
+// iPad：拡大やはね返りを止める（ボタンと、スクロールする所はそのまま）
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||!e.target.closest('.scroll'))e.preventDefault()},{passive:false});
+let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300&&!e.target.closest('button,input,label'))e.preventDefault();lastT=n},{passive:false});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Voice.stop()});
+$('#back').innerHTML=ic('back');$('#help .ibx').innerHTML=ic('help');$('#help .lb').innerHTML=R('説明');$('#tts .ibx').innerHTML=ic('read');$('#tts .lb').innerHTML=R('読み上げ');$('#ruby .lb').innerHTML=R('ふりがな');$('#snd .lb').innerHTML=R('音');
+setTop();home();if(!ses.get('intro',0))openIntro();
+document.fonts?.ready.then(()=>st?.lay());
+
+</script>
+</body>
+</html>
