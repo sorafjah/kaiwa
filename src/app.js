@@ -148,7 +148,7 @@ const INTRO=[
 let inI=0;
 function openIntro(){Voice.stop();inI=0;intro.hidden=false;introDraw()}
 function closeIntro(){Voice.stop();intro.hidden=true;intro.innerHTML='';ses.set('intro',1)}
-function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="btn sub skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="ia">${p.a()}</div>${S(p.h,'ihd','h2')}${S(p.t,'itx')}<div class="ifo">${inI?B('ib','','もどる','sub','back'):'<span></span>'}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div>`}
+function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="btn sub skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="ia">${p.a()}</div>${S(p.h,'ihd','h2')}${S(p.t,'itx')}${inI?'':'<p class="cred">こえ：ぴよよみあげ（chibi-tts / chibi-runtime / chibi-yomi）と「おねえさん」のこえ　<br>Copyright 2026 Sakasegawa (simulacra-inc)　Apache License 2.0</p>'}<div class="ifo">${inI?B('ib','','もどる','sub','back'):'<span></span>'}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div>`}
 const introActs={skip:closeIntro,in:()=>{inI++;introDraw()},ib:()=>{inI--;introDraw()}};
 // ── 先生・家の人へ ──
 function adultPage(){const lim={n:[2,4],quiz:[3,QZ.length]};const setV=(k,x)=>{cfg[k]=Math.max(lim[k][0],Math.min(lim[k][1],Math.round(+x)||lim[k][0]));store.set('cfg',cfg);const e=$('#s_'+k);if(e)e.value=cfg[k]};

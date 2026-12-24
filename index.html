@@ -129,6 +129,8 @@ em,i{font-style:normal}ul,ol{list-style:none}
  .adultp article{padding:4px 18px 20px;font-size:15px}.adultp h2{font-size:17px}
 }
 .lic{display:flex;flex-wrap:wrap;gap:4px 24px}.lic a{display:inline-flex;align-items:center;min-height:40px;color:#1f5fa8}
+.cred{margin:6px 0 0;font-size:12px;line-height:1.5;text-align:center;color:#4a5475;overflow-wrap:anywhere}
+@media (orientation:landscape) and (max-height:500px){.cred{font-size:9px;line-height:1.3;margin:0}.cred br{display:none}.ia:has(~.cred){padding:2px}.ia:has(~.cred) .iv{zoom:.68}}
 </style>
 </head>
 <body>
@@ -147,7 +149,7 @@ em,i{font-style:normal}ul,ol{list-style:none}
 </div>
 <div id="intro" hidden></div>
 <div id="toast" role="status"></div>
-<div id="ver">20261224a</div>
+<div id="ver">20261224c</div>
 <script>
 // ── ふりがな：書きことばの辞書から自動でつける。{漢字|かな} と書けば、その場だけ読みを変えられる ──
 const DICT_SRC=`出せだ,せ 出さだ,さ 組みく,み 今回こんかい 授業中じゅぎょうちゅう 急にきゅう,に 急だきゅう,だ お礼お,れい 求もと 正直しょうじき その場その,ば 相手や場あいて,や,ば 回っまわ,っ 元気げんき 行動こうどう 話のはなし,の 話をはなし,を 話がはなし,が 話なはなし,な 図書室としょしつ 店員てんいん お客おきゃく 借か 貸か 用件ようけん 事情じじょう 身ぶりみ,ぶり 放課後ほうかご 無理むり 代わりか,わり 案あん 予定よてい 折お 残念ざんねん 静しず 作業さぎょう 自然しぜん 表情ひょうじょう 接せっ 様子ようす 距離きょり 遠とお 星ほし 棚たな 品物しなもの 工作こうさく 案内あんない 失礼しつれい 申もう 通路つうろ 通とお 腕うで 準備じゅんび 反応はんのう 閉し 寒さむ 働き方はたらきかた 働はたら 部品ぶひん 範囲はんい 敬語けいご 敬意けいい 丁寧語ていねいご 都合つごう 頼たの 色えんぴついろ,えんぴつ 立場たちば 冷つめ 過す 土曜日どようび 自由じゆう 減へ 左右さゆう 以上いじょう 体験たいけん 教科きょうか 国語科こくごか 国語こくご 応おう 言葉遣ことばづか 道徳科どうとくか 礼儀れいぎ 相互理解そうごりかい 寛容かんよう 自立活動じりつかつどう 人間関係にんげんかんけい 形成けいせい 登場人物とうじょうじんぶつ 測定そくてい 印しるし 閉じと,じ 下がさ,が 来てき,て 来なこ,な 後ろうし,ろ 何のなん,の 何ですなん,です 中くらいちゅう,くらい 間の取ま,の,と 一歩いっぽ 集合しゅうごう 集合場所しゅうごうばしょ 出来事できごと 机つくえ
@@ -739,7 +741,7 @@ const INTRO=[
 let inI=0;
 function openIntro(){Voice.stop();inI=0;intro.hidden=false;introDraw()}
 function closeIntro(){Voice.stop();intro.hidden=true;intro.innerHTML='';ses.set('intro',1)}
-function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="btn sub skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="ia">${p.a()}</div>${S(p.h,'ihd','h2')}${S(p.t,'itx')}<div class="ifo">${inI?B('ib','','もどる','sub','back'):'<span></span>'}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div>`}
+function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="btn sub skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="ia">${p.a()}</div>${S(p.h,'ihd','h2')}${S(p.t,'itx')}${inI?'':'<p class="cred">こえ：ぴよよみあげ（chibi-tts / chibi-runtime / chibi-yomi）と「おねえさん」のこえ　<br>Copyright 2026 Sakasegawa (simulacra-inc)　Apache License 2.0</p>'}<div class="ifo">${inI?B('ib','','もどる','sub','back'):'<span></span>'}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div>`}
 const introActs={skip:closeIntro,in:()=>{inI++;introDraw()},ib:()=>{inI--;introDraw()}};
 // ── 先生・家の人へ ──
 function adultPage(){const lim={n:[2,4],quiz:[3,QZ.length]};const setV=(k,x)=>{cfg[k]=Math.max(lim[k][0],Math.min(lim[k][1],Math.round(+x)||lim[k][0]));store.set('cfg',cfg);const e=$('#s_'+k);if(e)e.value=cfg[k]};
