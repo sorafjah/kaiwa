@@ -35,7 +35,7 @@ class Stage{
   wait(ms){return new Promise((ok,no)=>{const t=setTimeout(()=>this.dead?0:ok(),REDUCE?Math.min(ms,400):ms)})}
   clear(side){for(const k of side?[side]:['you','ot']){this[k].qHide=false;this.bubs[k]?.remove();delete this.bubs[k]}}
   // kind: soft / hard / small / note / quiet / think
-  say(side,text,kind='soft',o={}){this.clear(side);const p=this[side],e=document.createElement('div');e.className=`bub ${side} ${kind}`;e.innerHTML=`<svg class="bs" aria-hidden="true"></svg><small>${R(p.o.n+(kind==='think'?'の心の中':kind==='note'?'（動き）':''))}</small>${S(text)}`;this.bl.append(e);this.bubs[side]=e;this.lay();if(!['note','quiet','think'].includes(kind)&&!o.mute)p.talkT=Math.min(2.4,.4+text.length*.07);if(kind==='hard')p.hop=REDUCE?0:.9;return e}
+  say(side,text,kind='soft',o={}){this.clear(side);const p=this[side],e=document.createElement('div');e.className=`bub ${side} ${kind}`;e.innerHTML=`<svg class="bs" aria-hidden="true"></svg><small>${R(p.o.n+(kind==='think'?'の心の中':kind==='note'?'（動き）':''))}</small>${S(text,'','p','',side!=='you'?this.o.who:/note|quiet/.test(kind)&&!/。$/.test(text)?'':'you')}`;this.bl.append(e);this.bubs[side]=e;this.lay();if(!['note','quiet','think'].includes(kind)&&!o.mute)p.talkT=Math.min(2.4,.4+text.length*.07);if(kind==='hard')p.hop=REDUCE?0:.9;return e}
   lay(){const t=this.target(),mid=t.w/2,gap=6;
     for(const k of ['you','ot']){const e=this.bubs[k];if(!e)continue;const p=this[k],px=mid+p.tx*t.s,side=k==='you'?px-72*t.s:t.w-(px+72*t.s),beside=t.wide&&side>=196,top=t.h-(325+t.bot)*t.s;
       let mw=beside?Math.min(370,side-30):Math.min(400,t.w/2-gap-8);e.style.maxWidth=mw+'px';e.classList.toggle('beside',beside);p.qHide=!beside;

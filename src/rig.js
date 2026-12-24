@@ -1,14 +1,14 @@
 // ── 登場人物（すべて架空）。右向きにかいて、相手役は左右を反対にする。足もとが (0,0) ──
 const C={ink:'#252b4a',you:'#2459c4',ot:'#c2560c',yel:'#ffd34d',paper:'#ffffff',line:'#8f9ac2'};
 const WHO={
-  you:{n:'あなた',skin:'#f6d2b0',hair:'short',hc:'#4b3527',top:'#3f78dc',in:'#ffffff',leg:'#3a4166'},
+  you:{m:1,n:'あなた',skin:'#f6d2b0',hair:'short',hc:'#4b3527',top:'#3f78dc',in:'#ffffff',leg:'#3a4166'},
   nemo:{n:'ネモ',skin:'#f0c39b',hair:'bob',hc:'#2f2a3a',top:'#ee8a3c',in:'#ffffff',leg:'#3a4166'},
-  ruto:{n:'ルト',skin:'#e3b187',hair:'spiky',hc:'#7b4a24',top:'#4f9d62',in:'#ffffff',leg:'#3a4166'},
+  ruto:{m:1,n:'ルト',skin:'#e3b187',hair:'spiky',hc:'#7b4a24',top:'#4f9d62',in:'#ffffff',leg:'#3a4166'},
   pino:{n:'ピノ',skin:'#f7d7bb',hair:'pony',hc:'#9a5b34',top:'#9471c9',in:'#ffffff',leg:'#3a4166',glass:1},
-  kunugi:{n:'クヌギ先生',skin:'#edc198',hair:'side',hc:'#35343c',top:'#2f8a86',in:'#fff3d0',leg:'#5b5148',tie:1},
+  kunugi:{m:1,n:'クヌギ先生',skin:'#edc198',hair:'side',hc:'#35343c',top:'#2f8a86',in:'#fff3d0',leg:'#5b5148',tie:1},
   shiori:{n:'図書室の先生',skin:'#f4cda8',hair:'bun',hc:'#5d4438',top:'#c65f72',in:'#fff3d0',leg:'#4a4f66'},
-  ten:{n:'店員さん',skin:'#eec29c',hair:'cap',hc:'#3b3140',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#2f8a5e'},
-  regi:{n:'店員さん',skin:'#f6d2b0',hair:'cap',hc:'#84502f',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#c2560c'},
+  ten:{m:1,n:'店員さん',skin:'#eec29c',hair:'cap',hc:'#3b3140',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#2f8a5e'},
+  regi:{m:1,n:'店員さん',skin:'#f6d2b0',hair:'cap',hc:'#84502f',top:'#ffffff',in:'#ffffff',leg:'#4a4f66',apron:'#c2560c'},
   kyaku:{n:'ほかのお客さん',skin:'#efc8a4',hair:'grey',hc:'#b9bccb',top:'#7d8fbf',in:'#fff3d0',leg:'#5b5148'}
 };
 const HAIR={

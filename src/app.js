@@ -6,7 +6,10 @@ const ICON={
   again:'<path d="M24 12a9 9 0 1 0 1 6M25 5v8h-8"/>',check:'<path d="M7 17l6 6L25 9"/>',eye:'<path d="M3 16Q16 3 29 16Q16 29 3 16Z"/><circle cx="16" cy="16" r="4" fill="currentColor"/>',heart:'<path d="M16 26C2 16 7 6 13 8q3 1 3 4 0-3 3-4c6-2 11 8-3 18Z"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${ICON[n]}</svg>`;
 const sp=()=>`<button type="button" class="sp" data-act="say" aria-label="声で聞く">${ic('read')}</button>`;
-const S=(s,cls='',tag='p',say)=>`<${tag} class="say ${cls}" data-say="${esc(say||s)}"><span class="tx">${R(s)}</span>${sp()}</${tag}>`;
+// w：だれの言葉か（rig.js の WHO）。m:1 の人は「やまと」の声で読む
+const vo=w=>w&&WHO[w].m?' data-v="m"':'';
+const mineOf=c=>c.k==='note'||c.k==='quiet'?'':'you';
+const S=(s,cls='',tag='p',say,w)=>`<${tag} class="say ${cls}" data-say="${esc(say||s)}"${vo(w)}><span class="tx">${R(s)}</span>${sp()}</${tag}>`;
 const B=(act,arg,label,cls='',icon='')=>`<button type="button" class="btn ${cls}" data-act="${act}" data-arg="${esc(String(arg??''))}">${icon&&icon!=='next'?ic(icon):''}<span>${R(label)}</span>${icon==='next'?ic(icon):''}</button>`;
 const ses={get(k,d){try{return JSON.parse(sessionStorage.getItem('kaiwa_'+k))??d}catch(e){return d}},set(k,v){try{sessionStorage.setItem('kaiwa_'+k,JSON.stringify(v))}catch(e){}}};
 let done=new Set(ses.get('done',[])),notes=ses.get('notes',[]);
@@ -66,12 +69,12 @@ function scene(i){const d=SC[i];let L=(d.c||[]).map((c,k)=>k);if(L.length>cfg.n)
   if(d.steps){st.camD=D.far;$('#panel .btn span').innerHTML=R('距離を選ぶ')}else if(d.volStep)$('#panel .btn span').innerHTML=R('声の大きさを選ぶ');
   if(d.first){const me=alive;st.wait(500).then(()=>{if(me===alive)st.say('ot',d.first)})}}
 function reset(){const d=sc.d;st.clear();st.setReach(0);st.fxg.innerHTML='';st.fx=[];st.ot.face=d.away?1:-1;st.you.setProp(d.prop);st.you.mood(d.my||'normal');st.ot.mood(d.mood||'normal');if(!d.steps)st.dist('mid');if(d.first)st.say('ot',d.first,'soft',{mute:1})}
-const opts=(L)=>`<div class="opts n${L.length}">${L.map(([act,arg,t,sub,tag])=>`<div class="opt say" data-say="${esc(t)}"><button type="button" class="oc" data-act="${act}" data-arg="${arg}"><span class="tx">${R(t)}</span>${sub?`<small>${R(sub)}</small>`:''}${tag?`<em>${ic('check')}${R(tag)}</em>`:''}</button>${sp()}</div>`).join('')}</div>`;
+const opts=(L)=>`<div class="opts n${L.length}">${L.map(([act,arg,t,sub,tag,w])=>`<div class="opt say" data-say="${esc(t)}"${vo(w)}><button type="button" class="oc" data-act="${act}" data-arg="${arg}"><span class="tx">${R(t)}</span>${sub?`<small>${R(sub)}</small>`:''}${tag?`<em>${ic('check')}${R(tag)}</em>`:''}</button>${sp()}</div>`).join('')}</div>`;
 function pickDist(){reset();st.ot.pose(st.o.oprop?'down':undefined);play({now:'どこで話すか、選んでね',phase:1,back:tryMenu,body:S('どのくらいの距離で、話す？','big')+opts(DIS.map((x,i)=>['d',i,x[1],x[2]])),foot:'',on:{d:i=>{sc.dd=+i;st.dist(DIS[i][0]);pickVol()}}})}
 function pickVol(){const d=sc.d;if(!d.steps)reset();const L=()=>opts(VOL.map((x,i)=>['v',i,x[0],x[1]]));
   play({now:'声の大きさを、選んでね',phase:1,back:tryMenu,body:S('どのくらいの声で、話す？','big')+L(),foot:d.steps?B('b','','距離を選び直す','sub','back'):'',on:{b:pickDist,v:i=>{sc.v=+i;if(d.steps)runGrid();else choose()}}})}
 function choose(){if(!sc.d.volStep)reset();else{st.clear();st.setReach([130,290,480][sc.v])}
-  play({now:'言い方を、選んでね',phase:1,back:tryMenu,body:S(sc.d.ask+(sc.d.volStep?`（${VOL[sc.v][0]}）`:''),'big')+opts(sc.order.map(k=>{const c=sc.d.c[k];return['c',k,c.t,'',sc.tried.some(t=>t.k===k&&t.v===sc.v)?'試した':'']})),foot:sc.d.volStep?B('b','','声を選び直す','sub','back'):'',on:{c:k=>run(+k),b:pickVol}})}
+  play({now:'言い方を、選んでね',phase:1,back:tryMenu,body:S(sc.d.ask+(sc.d.volStep?`（${VOL[sc.v][0]}）`:''),'big')+opts(sc.order.map(k=>{const c=sc.d.c[k];return['c',k,c.t,'',sc.tried.some(t=>t.k===k&&t.v===sc.v)?'試した':'',mineOf(c)]})),foot:sc.d.volStep?B('b','','声を選び直す','sub','back'):'',on:{c:k=>run(+k),b:pickVol}})}
 const waiting=()=>`<div class="wait">${S('相手の反応を、見てね。','big')}</div>`;
 // えらんだ言い方を、伝える
 async function run(k){const d=sc.d;let c={...d.c[k]};const kind=c.k||'soft',spk=kind!=='quiet'&&kind!=='note';
@@ -82,7 +85,7 @@ async function run(k){const d=sc.d;let c={...d.c[k]};const kind=c.k||'soft',spk=
   await st.wait(REDUCE?200:Math.min(1900,700+c.t.length*45));if(me!==alive)return;await st.fly(kind==='hard'&&!un?'hard':kind==='soft'?vis:kind,un?.55:1);if(me!==alive)return;
   if(!un){if(st.ot.face>0){st.ot.face=-1}if(c.m1){st.ot.mood(c.m1);await st.wait(1000);if(me!==alive)return}st.ot.mood(c.m);SFX[c.m==='happy'||c.m==='relief'?'good':'think']()}
   await st.wait(450);if(me!==alive)return;st.say('ot',c.r,un||/^……。/.test(c.r)?'quiet':['sad','worry'].includes(c.m)?'small':'soft');await st.wait(Math.min(1500,500+c.r.length*50));if(me!==alive)return;
-  addTried({k,v:d.volStep?sc.v:null,t:c.t+(d.volStep&&spk?`（${VOL[sc.v][0]}）`:''),raw:c.t,m:c.m,r:c.r,un});result(c)}
+  addTried({k,w:mineOf(c),v:d.volStep?sc.v:null,t:c.t+(d.volStep&&spk?`（${VOL[sc.v][0]}）`:''),raw:c.t,m:c.m,r:c.r,un});result(c)}
 async function runGrid(){const d=sc.d,v=sc.v,x=sc.dd,key=gridKey(d,x,v),[m,r,f,n]=d.tx[key];const un=key==='un';
   const me=play({now:'相手の反応を、見てね',phase:2,back:tryMenu,body:waiting(),on:{}});st.clear();await st.wait(450);if(me!==alive)return;
   st.setReach(d.noise?[[150,290,560],[150,290,560],[150,290,560]][x][v]:[260,440,620][v]);st.you.mood('normal',d.k==='join'&&x>0?'wave':undefined);st.say('you',d.line,v===0?'small':'soft');if(v===2)st.you.hop=.8;await st.wait(900);if(me!==alive)return;await st.fly(v===0?'small':'soft',un?.5:1);if(me!==alive)return;
@@ -90,12 +93,12 @@ async function runGrid(){const d=sc.d,v=sc.v,x=sc.dd,key=gridKey(d,x,v),[m,r,f,n
   addTried({k:key+x+v,t:`${DIS[x][1]}距離・${VOL[v][0]}`,raw:`${DIS[x][1]}距離で、${VOL[v][0]}`,m,r,un});result({m,r,f,n})}
 function addTried(t){sc.tried=sc.tried.filter(x=>x.t!==t.t);sc.tried.push(t)}
 function result(c){const d=sc.d,many=sc.tried.length>=2;
-  panel({now:many?'ほかの言い方と、くらべてみてね':'反応を見たら、別の伝え方も試してね',phase:2,body:`<div class="res"><div class="feel">${face(d.who,c.m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[c.m].w)}</strong>${cfg.mind?S(c.f):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(c.n)}</div></div>`,
+  panel({now:many?'ほかの言い方と、くらべてみてね':'反応を見たら、別の伝え方も試してね',phase:2,body:`<div class="res"><div class="feel">${face(d.who,c.m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[c.m].w)}</strong>${cfg.mind?S(c.f,'','p','',d.who):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(c.n)}</div></div>`,
     foot:B('r','',d.steps?'距離や声を変えてみる':'言い方を変えてみる',many?'sub':'main','again')+(many?B('z','','くらべる','main','next'):''),on:{r:()=>d.steps?pickDist():d.volStep?pickVol():choose(),z:review}})}
 function review(){const d=sc.d;mark('s'+d.k);let pick=null;const L=sc.tried.slice(-4),ex=(d.c||[]).filter(c=>c.ok&&!L.some(t=>t.raw===c.t));
   const draw=()=>{const y=$('.pin')?.scrollTop||0;screen(`<div class="scroll review"><h2 class="say" data-say="自分が言いやすいのは、どれかな？"><span class="tx">${R('自分が言いやすいのは、どれかな？')}</span>${sp()}</h2><p class="ld">${R('正しい言い方は、1つではないよ。')}</p>
-   <div class="cmp n${L.length}">${L.map((t,i)=>`<article class="${pick===i?'on':''}"><div class="mine">${S(t.t,'','p',t.raw)}</div><div class="arr">${ic('next')}</div><div class="thr">${face(d.who,t.m,{f:-1})}<div><small>${R(MOOD[t.m].w)}</small>${S(t.r)}</div></div><button class="btn pick ${pick===i?'main':'sub'}" aria-pressed="${pick===i}" data-act="p" data-arg="${i}">${ic(pick===i?'check':'heart')}<span>${R(pick===i?'これを選んだよ':'これが言いやすい')}</span></button></article>`).join('')}</div>
-   ${ex.length?`<div class="ex"><h3>${R('こんな伝え方もあるよ')}</h3>${ex.map(c=>S(c.t)).join('')}</div>`:''}${d.end?`<div class="ex care">${S(d.end)}</div>`:''}</div><div class="foot solo">${B('a','','もっと試す','sub','again')}${B('m','','ほかの場面へ','main','next')}</div>`,
+   <div class="cmp n${L.length}">${L.map((t,i)=>`<article class="${pick===i?'on':''}"><div class="mine">${S(t.t,'','p',t.raw,t.w)}</div><div class="arr">${ic('next')}</div><div class="thr">${face(d.who,t.m,{f:-1})}<div><small>${R(MOOD[t.m].w)}</small>${S(t.r,'','p','',d.who)}</div></div><button class="btn pick ${pick===i?'main':'sub'}" aria-pressed="${pick===i}" data-act="p" data-arg="${i}">${ic(pick===i?'check':'heart')}<span>${R(pick===i?'これを選んだよ':'これが言いやすい')}</span></button></article>`).join('')}</div>
+   ${ex.length?`<div class="ex"><h3>${R('こんな伝え方もあるよ')}</h3>${ex.map(c=>S(c.t,'','p','',mineOf(c))).join('')}</div>`:''}${d.end?`<div class="ex care">${S(d.end)}</div>`:''}</div><div class="foot solo">${B('a','','もっと試す','sub','again')}${B('m','','ほかの場面へ','main','next')}</div>`,
    {now:pick==null?'試した伝え方を、くらべてね':'選んだ言い方は、「さわって試す」の画面に残るよ',back:tryMenu,cls:'rev',on:{a:()=>{const t=sc.tried;scene(sc.i);sc.tried=t},m:tryMenu,p:i=>{pick=+i;SFX.good();notes=notes.filter(n=>n[0]!==d.name);notes.push([d.name,L[i].raw]);ses.set('notes',notes);const s=$('.review').scrollTop;draw();$('.review').scrollTop=s}}})};draw()}
 // ── 声と距離の実験 ──
 function voiceLab(){const P=[['lib','静かな図書室',1.3,'shiori'],['class','休み時間の教室',.95,'nemo'],['yard','にぎやかな校庭',.68,'ruto']];let pl=1,v=3,d=300;const R0=[0,135,215,330,500,760];
@@ -107,7 +110,7 @@ function voiceLab(){const P=[['lib','静かな図書室',1.3,'shiori'],['class',
     <div class="row pl"><span>${R('場所')}</span><div class="seg">${P.map((p,i)=>`<button data-act="p" data-arg="${i}" aria-pressed="${i===pl}">${R(p[1])}</button>`).join('')}</div></div></div><div class="out"><small>${R('相手の聞こえ方')}</small><div id="lv"></div></div></div>`,
     foot:B('h','','声を聞いてみる','sub','read'),
     on:{v:x=>{v=Math.max(1,Math.min(5,v+ +x));SFX.tap();upd()},d:x=>{d=Math.max(125,Math.min(540,d+ +x));st.dist(d);SFX.tap();upd()},p:x=>{pl=+x;SFX.tap();go()},
-      h:()=>{if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}const q=R0[v]*P[pl][2]/d;st.you.talkT=1.2;Voice.read([{text:'こんにちは。',vol:q<.98?.04:Math.min(1.6,.2*q*q*.5+.12)}])}}});
+      h:()=>{if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}const q=R0[v]*P[pl][2]/d;st.you.talkT=1.2;Voice.read([{text:'こんにちは。',v:'m',vol:q<.98?.04:Math.min(1.6,.2*q*q*.5+.12)}])}}});
     st.camD=540;st.cam=null;st.frame(0);st.lay();const el=$('#stage');el.classList.add('drag');let id=null;
     const mv=e=>{if(e.pointerId!==id)return;const r=el.getBoundingClientRect(),x=Math.abs(e.clientX-r.left-r.width/2)/st.cam.s;d=Math.max(125,Math.min(540,x*2));st.dist(d);upd()};
     el.onpointerdown=e=>{if(id!=null)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/st.cam.s;if(Math.min(Math.abs(x-st.you.x),Math.abs(x-st.ot.x))>95)return;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}st.you.drag=st.ot.drag=true;el.classList.add('grab')};
@@ -119,13 +122,13 @@ function partsLab(){const on=new Set(['ask']);const seen=new Set();
   const text=()=>PARTS.filter(p=>on.has(p[0])).map(p=>p[2]).join('');
   const edit=(fresh)=>{play({fresh,stage:{bg:'class',who:'nemo'},now:'入れる言葉を、選んでね',back:tryMenu,body:S('消しゴムを貸してほしいよ。どの言葉を入れる？','big')+`<div class="parts">${list()}</div>`,foot:on.size?B('go','','言ってみる','main','next'):`<p class="hintline"><span>${R('1つ以上、選んでね')}</span></p>`,on:{t:k=>{on.has(k)?on.delete(k):on.add(k);SFX.tap();edit()},go:say}});if(on.size)st.say('you',text(),'soft',{mute:1});else st.clear();st.clear('ot');st.ot.mood('normal');st.you.mood('normal')};
   const say=async()=>{const[m,r,f,n]=build(on);seen.add([...on].sort().join());const me=play({now:'相手の反応を、見てね',back:tryMenu,body:waiting(),on:{}});st.say('you',text());await st.wait(Math.min(2200,700+text().length*45));if(me!==alive)return;await st.fly();if(me!==alive)return;st.ot.mood(m);SFX[m==='happy'||m==='relief'?'good':'think']();await st.wait(400);if(me!==alive)return;st.say('ot',r);await st.wait(900);if(me!==alive)return;
-    panel({now:'言葉を足したり、減らしたりしてみてね',body:`<div class="res"><div class="feel">${face('nemo',m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[m].w)}</strong>${cfg.mind?S(f):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(n)}</div></div>`,foot:B('b','','言葉を変えてみる','main','again'),on:{b:()=>edit()}})};
+    panel({now:'言葉を足したり、減らしたりしてみてね',body:`<div class="res"><div class="feel">${face('nemo',m,{f:-1})}<div><small>${R('相手の気持ち')}</small><strong>${R(MOOD[m].w)}</strong>${cfg.mind?S(f,'','p','','nemo'):''}</div></div><div class="tip"><small>${R('気づき')}</small>${S(n)}</div></div>`,foot:B('b','','言葉を変えてみる','main','again'),on:{b:()=>edit()}})};
   edit(1)}
 // ── 問題 ──
 let qz=null;
 function quizStart(){qz={L:shuffle(QZ).slice(0,cfg.quiz),i:0};quiz()}
 function quiz(){const q=qz.L[qz.i],sel=new Set(),O=shuffle(q.o.map((o,i)=>i)),n=q.o.filter(o=>o[1]).length;
-  const body=()=>`<div class="qh">${dots(qz.L.length,qz.i)}</div>${S(q.q,'big')}<p class="ld">${R(q.open?'そう思うものを、いくつ選んでもいいよ。':'あてはまるものを、全部選んでね。')}</p><div class="opts n${O.length}">${O.map(i=>`<div class="opt chk say ${sel.has(i)?'on':''}" data-say="${esc(q.o[i][0])}"><button type="button" class="oc" role="checkbox" aria-checked="${sel.has(i)}" data-act="s" data-arg="${i}"><i>${sel.has(i)?ic('check'):''}</i><span class="tx">${R(q.o[i][0])}</span></button>${sp()}</div>`).join('')}</div>`;
+  const body=()=>`<div class="qh">${dots(qz.L.length,qz.i)}</div>${S(q.q,'big')}<p class="ld">${R(q.open?'そう思うものを、いくつ選んでもいいよ。':'あてはまるものを、全部選んでね。')}</p><div class="opts n${O.length}">${O.map(i=>`<div class="opt chk say ${sel.has(i)?'on':''}" data-say="${esc(q.o[i][0])}"${vo(/[。？！]$/.test(q.o[i][0])&&'you')}><button type="button" class="oc" role="checkbox" aria-checked="${sel.has(i)}" data-act="s" data-arg="${i}"><i>${sel.has(i)?ic('check'):''}</i><span class="tx">${R(q.o[i][0])}</span></button>${sp()}</div>`).join('')}</div>`;
   const foot=()=>sel.size?B('ok','','これにする','main','next'):`<p class="hintline"><span>${R('1つ以上、選んでね')}</span></p>`;
   const on={s:i=>{i=+i;sel.has(i)?sel.delete(i):sel.add(i);SFX.tap();panel({body:body(),foot:foot(),on})},ok:()=>{const hit=[...sel].filter(i=>q.o[i][1]).length,all=hit===n&&sel.size===n;if(q.open||all)SFX.good();else SFX.think();
       panel({tall:1,now:'説明を、読んでみてね',body:`${S(q.open?'どれも、よい考えだよ。':all?'そのとおり！':hit?'いいところに、気づいたね。':'そう考えたんだね。ほかの見方も、見てみてね。','big')}<ul class="ans a${O.length}">${O.map(i=>`<li class="${q.o[i][1]?'y':''}"><em>${q.o[i][1]?ic('check')+R(q.open?'ありえる':'あてはまる'):R('あてはまらない')}</em><div><b>${R(q.o[i][0])}</b>${sel.has(i)?`<mark>${R('選んだ')}</mark>`:''}${S(q.o[i][2])}</div></li>`).join('')}</ul><div class="tip"><small>${R('気づき')}</small>${S(q.ex)}</div>`,
@@ -155,11 +158,13 @@ function adultPage(){const lim={n:[2,4],quiz:[3,QZ.length]};const setV=(k,x)=>{c
   <h2>${R('設定（この端末だけに残ります）')}</h2>${step('n','言い方の選択肢の数')}${step('quiz','問題の数')}<div class="set"><span>${R('相手の心の中を、文で見せる')}</span><button class="btn sub" role="switch" aria-checked="${cfg.mind}" data-act="mind">${R(cfg.mind?'見せる':'見せない')}</button></div>
   <h2>${R('教科とのつながり')}</h2><p>${R('国語科の「話すこと・聞くこと」（相手の反応をふまえて話す、相手や場に応じた言葉遣い、敬語）と、道徳科の「礼儀」「相互理解、寛容」、自立活動の「コミュニケーション」「人間関係の形成」につながります。')}</p>
   <h2>${R('気をつけていること')}</h2><ul><li>${R('登場人物、学校、店は、すべて架空です。')}</li><li>${R('相手の反応は1つの例です。同じ言い方でも、人や関係によって受け取り方はちがいます。')}</li><li>${R('声の範囲と距離は、違いがわかりやすいように図にしたもので、正確な測定ではありません。')}</li><li>${R('「やめてほしい」場面では、生徒が実際の出来事を思い出すことがあります。話を聞ける時間を用意してください。')}</li><li>${R('選んだ言い方と「試したよ」の印は、画面を閉じると消えます。')}</li></ul>
-  <p class="fine">読み上げは「ぴよよみあげ」（chibi-tts / chibi-runtime、Copyright 2026 Sakasegawa、Apache License 2.0）を使います。最初に使うときに声のデータを読みこみ、用意ができるまでや、使えないときは、端末の声で読みます。</p></article></div>`,
+  <p class="fine">日本語の読み上げは「ぴよよみあげ」を使っています。声は、男性の人物が「やまと」、女性の人物と説明の文が「おねえさん」です。アプリを開いたときに声のデータを読みこみます。用意が間に合わないときや、使えないときは、端末の声で読みます。</p>
+  <p class="fine">chibi-tts / chibi-runtime / chibi-yomi：Copyright 2026 Sakasegawa (simulacra-inc)、Apache License 2.0<br>「おねえさん」の声：chibi-ttsの声の追加機能で学習したモデル。Copyright 2026 Sakasegawa、Apache License 2.0</p>
+  <p class="fine lic"><a href="/tts/LICENSE.txt" target="_blank" rel="noopener">ライセンスの全文</a><a href="/tts/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">使っているソフトウェアの一覧</a></p></article></div>`,
   {now:'大人の方へのページです',back:home,on:{up:k=>setV(k,cfg[k]+1),dn:k=>setV(k,cfg[k]-1),mind:(_,b)=>{cfg.mind=!cfg.mind;store.set('cfg',cfg);b.innerHTML=R(cfg.mind?'見せる':'見せない');b.setAttribute('aria-checked',cfg.mind)}}});
   ['n','quiz'].forEach(k=>{const e=$('#s_'+k);e.onchange=()=>setV(k,e.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)))})}
 // ── 上のボタン ──
-function sayNear(b){const w=b.closest('[data-say]');if(!w)return;if(Voice.playing&&w.classList.contains('reading')){Voice.stop();return}if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}Voice.read([{el:w,text:P(w.dataset.say)}])}
+function sayNear(b){const w=b.closest('[data-say]');if(!w)return;if(Voice.playing&&w.classList.contains('reading')){Voice.stop();return}if(!soundOn){toast('音が消えているよ。上の「音」で出せるよ。');return}Voice.read([{el:w,text:P(w.dataset.say),v:w.dataset.v}])}
 const tog=(id,on)=>{const b=$(id);b.setAttribute('aria-pressed',on);b.querySelector('em').innerHTML=R(on?'あり':'なし')};
 function setTop(){document.documentElement.classList.toggle('norb',!ruby);document.documentElement.classList.toggle('notts',!tts);tog('#ruby',ruby);tog('#tts',tts);tog('#snd',soundOn);$('#snd .ibx').innerHTML=ic(soundOn?'snd':'mute');st?.lay()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
@@ -177,5 +182,5 @@ let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-las
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Voice.stop()});
 $('#back').innerHTML=ic('back');$('#help .ibx').innerHTML=ic('help');$('#help .lb').innerHTML=R('説明');$('#tts .ibx').innerHTML=ic('read');$('#tts .lb').innerHTML=R('読み上げ');$('#ruby .lb').innerHTML=R('ふりがな');$('#snd .lb').innerHTML=R('音');
-setTop();home();if(!ses.get('intro',0))openIntro();
+setTop();home();if(tts)Voice.load();if(!ses.get('intro',0))openIntro();
 document.fonts?.ready.then(()=>st?.lay());

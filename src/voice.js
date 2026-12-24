@@ -9,25 +9,29 @@ const SFX={
   fluff(){if(!soundOn||!ac)return;try{const n=ac.sampleRate*.9|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(i/n*Math.PI)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;f.Q.value=.7;g.gain.value=.05;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
 };
 // 読み上げ：ぴよよみあげ（sorafjah.github.io/tts/）の声。用意ができるまで・使えないときは端末の声
-const Voice={w:null,state:'none',id:0,wait:new Map(),node:null,ja:null,run:0,playing:false,
-  init(){const pick=()=>{try{const v=speechSynthesis.getVoices();this.ja=v.find(x=>x.lang==='ja-JP'&&x.localService)||v.find(x=>/^ja/.test(x.lang))||null}catch(e){}};pick();try{speechSynthesis.addEventListener('voiceschanged',pick)}catch(e){}},
+const Voice={w:null,state:'none',id:0,wait:new Map(),node:null,ja:null,run:0,playing:false,WAIT:15000,late:0,subs:[],jm:null,
+  init(){const pick=()=>{try{const v=speechSynthesis.getVoices();this.ja=v.find(x=>x.lang==='ja-JP'&&x.localService)||v.find(x=>/^ja/.test(x.lang))||null;this.jm=v.find(x=>/^ja/.test(x.lang)&&/Otoya|Hattori|Ichiro|Keita/i.test(x.name))||null}catch(e){}};pick();try{speechSynthesis.addEventListener('voiceschanged',pick)}catch(e){}},
   load(){if(this.state!=='none')return;this.state='loading';
     try{const base=new URL('/tts/',location.href);if(!/^http/.test(base.protocol))throw 0;
       const w=this.w=new Worker(new URL('assets/tts.worker.js',base),{type:'module'});
-      w.onmessage=({data:m})=>{if(m.type==='ready')this.state='ready';else if(m.type==='init-error'){this.state='error';this.fail()}else if(m.type==='audio'){this.wait.get(m.id)?.(m);this.wait.delete(m.id)}else if(m.type==='speak-error'){this.wait.get(m.id)?.(null);this.wait.delete(m.id)}};
+      w.onmessage=({data:m})=>{if(m.type==='ready'){this.state='ready';this.tell()}else if(m.type==='init-error'){this.state='error';this.fail()}else if(m.type==='audio'){this.wait.get(m.id)?.(m);this.wait.delete(m.id)}else if(m.type==='speak-error'){this.wait.get(m.id)?.(null);this.wait.delete(m.id)}};
       w.onerror=()=>{this.state='error';this.fail()};
       w.postMessage({type:'init',model:{url:new URL('models/chibi-tts-oneesan-int4.gguf',base).href,sha256:'b7e62f7cca89b875d5cdd4d6bb6bb857cc5bbb11abed5bf267f8f3b594f136f2'}});
-    }catch(e){this.state='error'}},
-  fail(){for(const f of this.wait.values())f(null);this.wait.clear()},
-  make(text){return new Promise(r=>{const id=++this.id;this.wait.set(id,r);try{this.w.postMessage({type:'speak',id,text,voice:'oneesan',speed:1})}catch(e){this.wait.delete(id);r(null)}})},
-  dev(text,vol=1){return new Promise(r=>{let done=0;const end=()=>{if(!done){done=1;clearTimeout(to);r()}};const to=setTimeout(end,2500+text.length*330);try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.volume=Math.max(.05,Math.min(1,vol));if(this.ja)u.voice=this.ja;u.onend=end;u.onerror=end;this._u=u;speechSynthesis.speak(u)}catch(e){end()}})},
+    }catch(e){this.state='error';this.fail()}},
+  tell(){const L=this.subs;this.subs=[];L.forEach(f=>f())},
+  // 声の用意の途中なら待つ。WAITをこえたら、その後は端末の声でつなぐ
+  up(){return new Promise(r=>{if(this.state!=='loading'||this.late)return r();const t=setTimeout(()=>{this.late=1;r()},this.WAIT);this.subs.push(()=>{clearTimeout(t);r()});toast('声を準備しているよ。少し待ってね。')})},
+  fail(){this.tell();for(const f of this.wait.values())f(null);this.wait.clear()},
+  make(text,v){return new Promise(r=>{const id=++this.id;this.wait.set(id,r);try{this.w.postMessage({type:'speak',id,text,voice:v==='m'?'yamato':'oneesan',speed:1})}catch(e){this.wait.delete(id);r(null)}})},
+  dev(text,vol=1,v){return new Promise(r=>{let done=0;const end=()=>{if(!done){done=1;clearTimeout(to);r()}};const to=setTimeout(end,2500+text.length*330);try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.volume=Math.max(.05,Math.min(1,vol));const jv=v==='m'&&this.jm||this.ja;if(jv)u.voice=jv;if(v==='m'&&!this.jm)u.pitch=.6;u.onend=end;u.onerror=end;this._u=u;speechSynthesis.speak(u)}catch(e){end()}})},
   play(m,vol=1){return new Promise(r=>{try{const b=ac.createBuffer(1,m.audio.length,m.sampleRate);b.copyToChannel(m.audio,0);const n=ac.createBufferSource();n.buffer=b;const g=ac.createGain();g.gain.value=vol;n.connect(g).connect(ac.destination);n.onended=()=>r();this.node=n;n.start()}catch(e){r()}})},
   stop(){this.run++;this.playing=false;try{speechSynthesis.cancel()}catch(e){}if(this.node){try{this.node.onended=null;this.node.stop()}catch(e){}this.node=null}document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));},
   // items:[{el,text,vol}]。タップの中で呼ぶこと（iPadの音の解錠のため、最初に無音を出す）
-  async read(items){this.stop();audio();try{const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}catch(e){}this.load();const me=++this.run;this.playing=true;
-    let next=null;const mk=i=>this.state==='ready'&&items[i]?this.make(items[i].text):null;
-    for(let i=0;i<items.length;i++){if(me!==this.run)return;const{el,text,vol=1}=items[i];document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));el?.classList.add('reading');
-      const cur=next||mk(i);next=null;const m=cur?await cur:null;if(me!==this.run)return;if(m){next=mk(i+1);await this.play(m,vol)}else await this.dev(text,vol)}
+  async read(items){this.stop();audio();try{const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}catch(e){}this.load();const me=++this.run;this.playing=true;items[0].el?.classList.add('reading');await this.up();if(me!==this.run)return;
+    let next=null;const mk=i=>this.state==='ready'&&items[i]?this.make(items[i].text,items[i].v):null;
+    for(let i=0;i<items.length;i++){if(me!==this.run)return;const{el,text,vol=1,v}=items[i];document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));el?.classList.add('reading');
+      const cur=next||mk(i);next=null;const m=cur?await cur:null;if(me!==this.run)return;if(m){next=mk(i+1);await this.play(m,vol)}else await this.dev(text,vol,v)}
     if(me===this.run)this.stop()}
 };
+// 声の使い分け：男性の絵の人の言葉は v:'m'（やまと）、女性の絵の人の言葉と、説明の文は「おねえさん」
 Voice.init();

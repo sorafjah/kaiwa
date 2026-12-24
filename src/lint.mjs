@@ -1,6 +1,6 @@
 // 開発用：ふりがなのない漢字と、読みの一覧を出す
 import fs from 'fs';const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const src=['rig','data','app'].map(f=>fs.readFileSync(new URL(f+'.js',import.meta.url),'utf8')).join('\n').replace(/^\s*\/\/.*$/gm,'').replace(/\s\/\/ .*$/gm,'');
+const src=['rig','data','app'].map(f=>fs.readFileSync(new URL(f+'.js',import.meta.url),'utf8')).join('\n').replace(/^\s*\/\/.*$/gm,'').replace(/\s\/\/ .*$/gm,'').replace(/<p class="fine[^]*?<\/p>/g,'');
 const code=fs.readFileSync(new URL('ruby.js',import.meta.url),'utf8');
 const{toks,Yomi}=new Function(code+';return{toks,Yomi}')();
 const set=new Set();for(const m of src.matchAll(/'([^'\n]*)'|`([^`$]*)`|>([^<>`$]+)</g)){let s=(m[1]??m[2]??m[3]);for(const t of s.split(/<[^>]*>|\\n/))if(/[\u4e00-\u9fff]/.test(t)&&!/[{}=]/.test(t))set.add(t)}
